@@ -115,7 +115,6 @@ Essa imagem usa o build de produção, que espera a API real; para ver a demo se
 - Execuções do pipeline: https://github.com/caiocarvalhocl/dvmotos/actions
 - Pull Requests: https://github.com/caiocarvalhocl/dvmotos/pulls
 - Aplicação: https://caiocarvalhocl.github.io/dvmotos/
-- Vídeo de apresentação: _a preencher_
 
 ---
 
