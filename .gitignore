@@ -1,17 +1,4 @@
 # =====================
-# Backend (Java/Maven)
-# =====================
-backend/target/
-backend/*.jar
-backend/*.war
-backend/*.class
-backend/.mvn/wrapper/maven-wrapper.jar
-
-# Logs
-backend/logs/
-backend/*.log
-
-# =====================
 # Frontend (Angular)
 # =====================
 frontend/node_modules/
