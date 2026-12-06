@@ -105,7 +105,7 @@ CI/CD responde se uma nova versão pode ser entregue; o monitor responde se a ve
 `frontend/Dockerfile` faz o build em Node 20 e serve os arquivos com nginx (`frontend/nginx.conf`). O job `docker` constrói a imagem em todo PR e publica em `ghcr.io/caiocarvalhocl/dvmotos-frontend` nos pushes da `main`.
 
 ```bash
-docker run -p 8081:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
+docker run -p 4200:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
 ```
 
 Essa imagem usa o build de produção, que espera a API real; para ver a demo sem backend use o link publicado.
@@ -226,7 +226,7 @@ SPRING_DATASOURCE_PASSWORD=
 SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop
 SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.H2Dialect
 SPRING_FLYWAY_ENABLED=false
-JWT_SECRET=qualquer-valor-para-teste-local
+JWT_SECRET=<saída de: openssl rand -base64 48>
 ADMIN_EMAIL=test@test.com
 ADMIN_PASSWORD=test123
 ```
@@ -386,7 +386,7 @@ SPRING_DATASOURCE_PASSWORD=
 SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop
 SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.H2Dialect
 SPRING_FLYWAY_ENABLED=false
-JWT_SECRET=any-value-for-local-testing
+JWT_SECRET=<output of: openssl rand -base64 48>
 ADMIN_EMAIL=test@test.com
 ADMIN_PASSWORD=test123
 ```
