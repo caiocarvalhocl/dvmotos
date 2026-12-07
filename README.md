@@ -6,7 +6,7 @@
 
 Aplicação publicada: https://caiocarvalhocl.github.io/dvmotos/ (login de demonstração na própria tela)
 
-Trabalho final de Integração Contínua (UTFPR). A SPA avaliada é o frontend em modo demo; o backend Spring Boot do repositório não faz parte do deploy.
+Trabalho final de Integração Contínua (UTFPR). A SPA avaliada é o frontend em modo demo; o backend vive em outro repositório ([dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api)) e não faz parte do deploy.
 
 ## 1. Sobre o projeto
 
@@ -22,7 +22,7 @@ Login, dashboard, cadastro de clientes e veículos (com validação de placa ant
 
 ## 4. Tecnologias utilizadas
 
-Angular 17 (standalone components), PrimeNG 17, TypeScript, Karma/Jasmine, Cypress, ESLint, GitHub Actions, GitHub Pages, Docker/nginx e GHCR. O backend (Java 21, Spring Boot 3.2, PostgreSQL) existe no repositório, mas não é publicado.
+Angular 17 (standalone components), PrimeNG 17, TypeScript, Karma/Jasmine, Cypress, ESLint, GitHub Actions, GitHub Pages, Docker/nginx e GHCR. O backend (Java 21, Spring Boot 3.2, PostgreSQL) fica em [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) e não é publicado.
 
 ## 5. Arquitetura da aplicação
 
@@ -61,7 +61,7 @@ Os jobs `quality` (lint) e `test` rodam em paralelo; `build` depende dos dois. O
 
 - Unitários: Karma/Jasmine (`npm run test:coverage`).
 - Cobertura mínima aplicada em `frontend/karma.conf.js` (statements 85, branches 65). Abaixo disso o job `test` falha.
-- E2E: Cypress (`frontend/cypress/e2e`), executado localmente contra um backend H2 isolado (ver anexo).
+- E2E: Cypress (`frontend/cypress/e2e`), executado localmente contra o dvmotos-api com H2 isolado (ver anexo).
 - O relatório de cobertura é publicado como artefato `coverage-report` em cada execução.
 
 ## 9. Qualidade de código
@@ -77,9 +77,9 @@ Os jobs `quality` (lint) e `test` rodam em paralelo; `build` depende dos dois. O
 | Análise de dependências | `npm audit` no CI e Dependency Review no PR | o audit olha o lockfile atual; o review bloqueia dependências vulneráveis novas |
 | Atualização de dependências | Dependabot (npm e Actions) | PRs semanais de atualização |
 
-Secrets e variáveis: nenhuma credencial fica no código. O backend lê `POSTGRES_*`, `JWT_SECRET`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` do `.env` (fora do Git, modelo em `.env.example`). Os workflows usam só o `GITHUB_TOKEN` com permissões mínimas por job.
+Secrets e variáveis: nenhuma credencial fica no código. As do backend ficam no `.env` do dvmotos-api (fora do Git). Os workflows usam só o `GITHUB_TOKEN` com permissões mínimas por job.
 
-Achado no histórico: o gitleaks encontrou um `JWT_SECRET` de exemplo escrito no `docker-compose.yml` do primeiro commit. Ele foi substituído por `${JWT_SECRET}` em abril de 2026. O valor antigo continua no histórico público, por isso não pode ser usado em nenhum ambiente. A ocorrência, e só ela, está liberada em `.gitleaksignore`.
+Achado no histórico: o gitleaks encontrou um `JWT_SECRET` de exemplo escrito no `docker-compose.yml` do primeiro commit. Ele foi substituído por `${JWT_SECRET}` em abril de 2026, quando o backend ainda ficava aqui. O valor antigo continua no histórico público, por isso não pode ser usado em nenhum ambiente. A ocorrência, e só ela, está liberada em `.gitleaksignore`.
 
 Limitação conhecida: o `npm audit` aponta vulnerabilidades altas no Angular 17 (`@angular/core <= 19.2.25`), corrigíveis apenas com a migração de major. O gate do pipeline falha em severidade crítica; as altas aparecem no relatório informativo do job `audit` e dependem da atualização do framework.
 
@@ -105,7 +105,7 @@ CI/CD responde se uma nova versão pode ser entregue; o monitor responde se a ve
 `frontend/Dockerfile` faz o build em Node 20 e serve os arquivos com nginx (`frontend/nginx.conf`). O job `docker` constrói a imagem em todo PR e publica em `ghcr.io/caiocarvalhocl/dvmotos-frontend` nos pushes da `main`.
 
 ```bash
-docker run -p 8081:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
+docker run -p 4200:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
 ```
 
 Essa imagem usa o build de produção, que espera a API real; para ver a demo sem backend use o link publicado.
@@ -151,93 +151,52 @@ Sistema de gestão para oficina mecânica de motocicletas.
 
 ## 🛠️ Stack Tecnológica
 
-### Backend
-- Java 21
-- Spring Boot 3.2
-- Spring Security + JWT
-- Spring Data JPA
-- PostgreSQL 16
-- Flyway (migrations)
-- Swagger/OpenAPI
-
 ### Frontend
 - Angular 17 (Standalone Components)
 - PrimeNG 17
 - PrimeFlex
 - TypeScript
 
+### Backend
+Em [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api): Java 21, Spring Boot 3.2, Spring Security + JWT, Spring Data JPA, PostgreSQL 16, Flyway e Swagger/OpenAPI.
+
 ## 🚀 Como Executar
 
 ### Pré-requisitos
 
-- Docker e Docker Compose
-- Java 21 (para desenvolvimento)
-- Node.js 20+ (para desenvolvimento)
-- Maven 3.9+ (para desenvolvimento)
+- Node.js 20+ (versão em `frontend/.nvmrc`)
+- Para usar a API real: o repositório [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) e Docker (ou JDK 21 e Maven)
 
-### Opção 1: Apenas o Banco de Dados (Desenvolvimento)
+### Opção 1: Demo, sem backend
 
-```bash
-# Subir apenas o PostgreSQL
-docker-compose -f docker-compose.dev.yml up -d
+Abra https://caiocarvalhocl.github.io/dvmotos/. O build de demo responde todas as chamadas com uma API em memória.
 
-# O banco estará disponível em:
-# Host: localhost
-# Porta: 5432
-# Database: dvmotos
-# Usuário: dvmotos
-# Senha: definida em POSTGRES_PASSWORD no .env
-
-# pgAdmin (opcional) estará em http://localhost:5050
-# Email: definido em PGADMIN_EMAIL no .env
-# Senha: definida em PGADMIN_PASSWORD no .env
-```
-
-### Opção 2: Tudo com Docker
+### Opção 2: Frontend com a API real
 
 ```bash
-# Subir todos os serviços
-docker-compose up -d
+git clone https://github.com/caiocarvalhocl/dvmotos-api
+cd dvmotos-api
+cp .env.example .env
+docker compose up -d --build
 
-# Frontend: http://localhost:4200
-# Backend API: http://localhost:8080/api
-# Swagger: http://localhost:8080/api/swagger-ui.html
-```
-
-### Opção 3: Desenvolvimento Local
-
-#### Backend
-
-```bash
-cd backend
-
-# Instalar dependências e rodar
-./mvnw spring-boot:run
-
-# Ou com variáveis de ambiente customizadas
-DB_HOST=localhost DB_PORT=5432 ./mvnw spring-boot:run
-```
-
-#### Frontend
-
-```bash
-cd frontend
-
-# Instalar dependências
+cd ../dvmotos/frontend
 npm install
-
-# Rodar em modo desenvolvimento
 npm start
-
-# Acessar http://localhost:4200
 ```
+
+Frontend em http://localhost:4200, API em http://localhost:8080/api e Swagger em http://localhost:8080/api/swagger-ui.html.
+
+### Opção 3: Frontend em container
+
+```bash
+docker compose up -d --build
+```
+
+Serve o frontend em http://localhost:4200 e espera a API em `localhost:8080`.
 
 ## 🔐 Credenciais Padrão
 
-```
-Email: admin@dvmotos.com.br
-Senha: admin123
-```
+O usuário administrador inicial é criado pelo dvmotos-api a partir de `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env` da API.
 
 ## 🧪 Testes E2E (Cypress)
 
@@ -252,11 +211,11 @@ desenvolvimento**. Suba um backend isolado com H2 em memória (schema recriado
 do zero a cada início, sem afetar o Postgres de dev) em um terminal:
 
 ```bash
-cd backend
+cd dvmotos-api
 mvn spring-boot:run -Dspring-boot.run.useTestClasspath=true
 ```
 
-com estas variáveis de ambiente exportadas antes do comando (`export VAR=valor`
+(clone de [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api)) com estas variáveis de ambiente exportadas antes do comando (`export VAR=valor`
 no bash, ou `$env:VAR="valor"` no PowerShell):
 
 ```
@@ -267,7 +226,7 @@ SPRING_DATASOURCE_PASSWORD=
 SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop
 SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.H2Dialect
 SPRING_FLYWAY_ENABLED=false
-JWT_SECRET=qualquer-valor-para-teste-local
+JWT_SECRET=<saída de: openssl rand -base64 48>
 ADMIN_EMAIL=test@test.com
 ADMIN_PASSWORD=test123
 ```
@@ -293,20 +252,6 @@ já reseta tudo, já que o H2 é em memória.
 
 ```
 dvmotos/
-├── backend/
-│   ├── src/main/java/com/dvmotos/
-│   │   ├── config/          # Configurações (Security, CORS)
-│   │   ├── controller/      # REST Controllers
-│   │   ├── dto/             # Data Transfer Objects
-│   │   ├── entity/          # Entidades JPA
-│   │   ├── exception/       # Exceções customizadas
-│   │   ├── repository/      # Interfaces Spring Data
-│   │   ├── security/        # JWT e filtros
-│   │   └── service/         # Lógica de negócio
-│   └── src/main/resources/
-│       ├── application.yml  # Configurações
-│       └── db/migration/    # Scripts Flyway
-│
 ├── frontend/
 │   └── src/app/
 │       ├── core/            # Serviços, guards, interceptors
@@ -314,45 +259,10 @@ dvmotos/
 │       ├── features/        # Módulos de funcionalidades
 │       └── layout/          # Layout principal
 │
-├── docker-compose.yml       # Produção
-└── docker-compose.dev.yml   # Desenvolvimento
+└── docker-compose.yml       # Frontend em container
 ```
 
-## 🔌 API Endpoints
-
-### Autenticação
-- `POST /api/auth/login` - Login
-- `POST /api/auth/refresh` - Renovar token
-
-### Clientes
-- `GET /api/clients` - Listar clientes
-- `GET /api/clients/{id}` - Buscar por ID
-- `POST /api/clients` - Criar cliente
-- `PUT /api/clients/{id}` - Atualizar cliente
-- `DELETE /api/clients/{id}` - Desativar cliente
-
-### Veículos
-- `GET /api/vehicles` - Listar veículos
-- `GET /api/vehicles/{id}` - Buscar por ID
-- `GET /api/vehicles/license-plate/{placa}` - Buscar por placa
-- `GET /api/vehicles/client/{clientId}` - Veículos do cliente
-- `POST /api/vehicles` - Criar veículo
-- `PUT /api/vehicles/{id}` - Atualizar veículo
-- `DELETE /api/vehicles/{id}` - Desativar veículo
-
-## 📝 Variáveis de Ambiente
-
-### Backend
-
-| Variável | Descrição | Padrão |
-|----------|-----------|--------|
-| `DB_HOST` | Host do PostgreSQL | localhost |
-| `DB_PORT` | Porta do PostgreSQL | 5432 |
-| `DB_NAME` | Nome do banco | dvmotos |
-| `DB_USER` | Usuário do banco | dvmotos |
-| `DB_PASSWORD` | Senha do banco | (definida em `.env`) |
-| `JWT_SECRET` | Chave secreta JWT | (desenvolvimento) |
-| `SERVER_PORT` | Porta da API | 8080 |
+A API (controllers, serviços, entidades, migrations Flyway, endpoints e variáveis de ambiente) está documentada no [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api).
 
 ## 🤝 Contribuição
 
@@ -399,93 +309,52 @@ Management system for a motorcycle repair shop.
 
 ## 🛠️ Tech Stack
 
-### Backend
-- Java 21
-- Spring Boot 3.2
-- Spring Security + JWT
-- Spring Data JPA
-- PostgreSQL 16
-- Flyway (migrations)
-- Swagger/OpenAPI
-
 ### Frontend
 - Angular 17 (Standalone Components)
 - PrimeNG 17
 - PrimeFlex
 - TypeScript
 
+### Backend
+In [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api): Java 21, Spring Boot 3.2, Spring Security + JWT, Spring Data JPA, PostgreSQL 16, Flyway and Swagger/OpenAPI.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Docker and Docker Compose
-- Java 21 (for development)
-- Node.js 20+ (for development)
-- Maven 3.9+ (for development)
+- Node.js 20+ (version in `frontend/.nvmrc`)
+- To use the real API: the [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) repository and Docker (or JDK 21 and Maven)
 
-### Option 1: Database Only (Development)
+### Option 1: Demo, no backend
 
-```bash
-# Start only PostgreSQL
-docker-compose -f docker-compose.dev.yml up -d
+Open https://caiocarvalhocl.github.io/dvmotos/. The demo build answers every call with an in-memory API.
 
-# The database will be available at:
-# Host: localhost
-# Port: 5432
-# Database: dvmotos
-# User: dvmotos
-# Password: set in POSTGRES_PASSWORD in .env
-
-# pgAdmin (optional) will be at http://localhost:5050
-# Email: set in PGADMIN_EMAIL in .env
-# Password: set in PGADMIN_PASSWORD in .env
-```
-
-### Option 2: Everything with Docker
+### Option 2: Frontend with the real API
 
 ```bash
-# Start all services
-docker-compose up -d
+git clone https://github.com/caiocarvalhocl/dvmotos-api
+cd dvmotos-api
+cp .env.example .env
+docker compose up -d --build
 
-# Frontend: http://localhost:4200
-# Backend API: http://localhost:8080/api
-# Swagger: http://localhost:8080/api/swagger-ui.html
-```
-
-### Option 3: Local Development
-
-#### Backend
-
-```bash
-cd backend
-
-# Install dependencies and run
-./mvnw spring-boot:run
-
-# Or with custom environment variables
-DB_HOST=localhost DB_PORT=5432 ./mvnw spring-boot:run
-```
-
-#### Frontend
-
-```bash
-cd frontend
-
-# Install dependencies
+cd ../dvmotos/frontend
 npm install
-
-# Run in development mode
 npm start
-
-# Access http://localhost:4200
 ```
+
+Frontend at http://localhost:4200, API at http://localhost:8080/api and Swagger at http://localhost:8080/api/swagger-ui.html.
+
+### Option 3: Frontend in a container
+
+```bash
+docker compose up -d --build
+```
+
+Serves the frontend at http://localhost:4200 and expects the API at `localhost:8080`.
 
 ## 🔐 Default Credentials
 
-```
-Email: admin@dvmotos.com.br
-Password: admin123
-```
+The initial admin user is created by dvmotos-api from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the API's `.env`.
 
 ## 🧪 E2E Tests (Cypress)
 
@@ -500,9 +369,11 @@ database (schema recreated from scratch on every start, without touching the
 dev Postgres) in one terminal:
 
 ```bash
-cd backend
+cd dvmotos-api
 mvn spring-boot:run -Dspring-boot.run.useTestClasspath=true
 ```
+
+(a clone of [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api))
 
 with these environment variables exported before the command (`export
 VAR=value` in bash, or `$env:VAR="value"` in PowerShell):
@@ -515,7 +386,7 @@ SPRING_DATASOURCE_PASSWORD=
 SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop
 SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.H2Dialect
 SPRING_FLYWAY_ENABLED=false
-JWT_SECRET=any-value-for-local-testing
+JWT_SECRET=<output of: openssl rand -base64 48>
 ADMIN_EMAIL=test@test.com
 ADMIN_PASSWORD=test123
 ```
@@ -541,20 +412,6 @@ already resets everything, since H2 is in-memory.
 
 ```
 dvmotos/
-├── backend/
-│   ├── src/main/java/com/dvmotos/
-│   │   ├── config/          # Configuration (Security, CORS)
-│   │   ├── controller/      # REST Controllers
-│   │   ├── dto/             # Data Transfer Objects
-│   │   ├── entity/          # JPA entities
-│   │   ├── exception/       # Custom exceptions
-│   │   ├── repository/      # Spring Data interfaces
-│   │   ├── security/        # JWT and filters
-│   │   └── service/         # Business logic
-│   └── src/main/resources/
-│       ├── application.yml  # Configuration
-│       └── db/migration/    # Flyway scripts
-│
 ├── frontend/
 │   └── src/app/
 │       ├── core/            # Services, guards, interceptors
@@ -562,45 +419,10 @@ dvmotos/
 │       ├── features/        # Feature modules
 │       └── layout/          # Main layout
 │
-├── docker-compose.yml       # Production
-└── docker-compose.dev.yml   # Development
+└── docker-compose.yml       # Frontend in a container
 ```
 
-## 🔌 API Endpoints
-
-### Authentication
-- `POST /api/auth/login` - Login
-- `POST /api/auth/refresh` - Refresh token
-
-### Clients
-- `GET /api/clients` - List clients
-- `GET /api/clients/{id}` - Find by ID
-- `POST /api/clients` - Create client
-- `PUT /api/clients/{id}` - Update client
-- `DELETE /api/clients/{id}` - Deactivate client
-
-### Vehicles
-- `GET /api/vehicles` - List vehicles
-- `GET /api/vehicles/{id}` - Find by ID
-- `GET /api/vehicles/license-plate/{plate}` - Find by license plate
-- `GET /api/vehicles/client/{clientId}` - Vehicles owned by a client
-- `POST /api/vehicles` - Create vehicle
-- `PUT /api/vehicles/{id}` - Update vehicle
-- `DELETE /api/vehicles/{id}` - Deactivate vehicle
-
-## 📝 Environment Variables
-
-### Backend
-
-| Variable | Description | Default |
-|----------|--------------|---------|
-| `DB_HOST` | PostgreSQL host | localhost |
-| `DB_PORT` | PostgreSQL port | 5432 |
-| `DB_NAME` | Database name | dvmotos |
-| `DB_USER` | Database user | dvmotos |
-| `DB_PASSWORD` | Database password | (set in `.env`) |
-| `JWT_SECRET` | JWT secret key | (development) |
-| `SERVER_PORT` | API port | 8080 |
+The API (controllers, services, entities, Flyway migrations, endpoints and environment variables) is documented in [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api).
 
 ## 🤝 Contributing
 

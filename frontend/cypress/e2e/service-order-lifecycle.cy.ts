@@ -2,7 +2,7 @@
 
 // Full lifecycle of a Service Order (Ordem de Serviço), covering the app's core
 // workflow end-to-end against a real running backend + isolated test database.
-// See frontend/cypress/README.md for how to stand up that environment.
+// See the Cypress section of the root README for how to stand up that environment.
 describe("Service Order lifecycle", () => {
   const apiUrl = Cypress.env("apiUrl");
   const adminEmail = Cypress.env("adminEmail");
