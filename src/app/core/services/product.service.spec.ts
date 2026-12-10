@@ -8,7 +8,7 @@ import {
   Product,
   StockMovement,
   Page,
-} from "../product.service";
+} from "./product.service";
 import { environment } from "@env/environment";
 
 describe("ProductService", () => {

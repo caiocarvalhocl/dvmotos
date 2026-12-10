@@ -10,7 +10,7 @@ Trabalho final de Integração Contínua (UTFPR). A SPA avaliada é o frontend e
 
 ## 1. Sobre o projeto
 
-Sistema de gestão para oficina de motos: clientes, veículos, estoque e ordens de serviço. O frontend é uma SPA Angular 17. O modo demo responde todas as chamadas HTTP com uma API em memória (`frontend/src/app/core/demo`), então a versão publicada funciona sem backend.
+Sistema de gestão para oficina de motos: clientes, veículos, estoque e ordens de serviço. O frontend é uma SPA Angular 17. O modo demo responde todas as chamadas HTTP com uma API em memória (`src/app/core/demo`), então a versão publicada funciona sem backend.
 
 ## 2. Serviço proposto
 
@@ -60,8 +60,8 @@ Os jobs `quality` (lint) e `test` rodam em paralelo; `build` depende dos dois. O
 ## 8. Testes automatizados
 
 - Unitários: Karma/Jasmine (`npm run test:coverage`).
-- Cobertura mínima aplicada em `frontend/karma.conf.js` (statements 85, branches 65). Abaixo disso o job `test` falha.
-- E2E: Cypress (`frontend/cypress/e2e`), executado localmente contra o dvmotos-api com H2 isolado (ver anexo).
+- Cobertura mínima aplicada em `karma.conf.js` (statements 85, branches 65). Abaixo disso o job `test` falha.
+- E2E: Cypress (`cypress/e2e`), executado localmente contra o dvmotos-api com H2 isolado (ver anexo).
 - O relatório de cobertura é publicado como artefato `coverage-report` em cada execução.
 
 ## 9. Qualidade de código
@@ -86,7 +86,7 @@ Limitação conhecida: o `npm audit` aponta vulnerabilidades altas no Angular 17
 ## 11. Build e artefatos
 
 - Comando: `npm run build:demo -- --base-href /dvmotos/`. O build de produção (`npm run build`) é validado dentro do job `docker`.
-- Artefato: o conteúdo de `frontend/dist/dvmotos-frontend/browser` (`index.html`, `chunk-*.js`, `main-*.js`, estilos e `favicon.svg`).
+- Artefato: o conteúdo de `dist/dvmotos-frontend/browser` (`index.html`, `chunk-*.js`, `main-*.js`, estilos e `favicon.svg`).
 - Etapa: o job `build` gera o build demo, copia `index.html` para `404.html` (fallback de rotas da SPA no Pages) e publica o artefato `dvmotos-frontend-dist`, guardado por 90 dias.
 - Publicação: o job `deploy` baixa esse mesmo artefato e o envia ao GitHub Pages, sem refazer o build.
 
@@ -102,7 +102,7 @@ CI/CD responde se uma nova versão pode ser entregue; o monitor responde se a ve
 
 ## 14. Docker (opcional)
 
-`frontend/Dockerfile` faz o build em Node 20 e serve os arquivos com nginx (`frontend/nginx.conf`). O job `docker` constrói a imagem em todo PR e publica em `ghcr.io/caiocarvalhocl/dvmotos-frontend` nos pushes da `main`.
+`Dockerfile` faz o build em Node 20 e serve os arquivos com nginx (`nginx.conf`). O job `docker` constrói a imagem em todo PR e publica em `ghcr.io/caiocarvalhocl/dvmotos-frontend` nos pushes da `main`.
 
 ```bash
 docker run -p 4200:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
@@ -164,7 +164,7 @@ Em [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api): Java 21, Spring
 
 ### Pré-requisitos
 
-- Node.js 20+ (versão em `frontend/.nvmrc`)
+- Node.js 20+ (versão em `.nvmrc`)
 - Para usar a API real: o repositório [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) e Docker (ou JDK 21 e Maven)
 
 ### Opção 1: Demo, sem backend
@@ -179,7 +179,7 @@ cd dvmotos-api
 cp .env.example .env
 docker compose up -d --build
 
-cd ../dvmotos/frontend
+cd ../dvmotos
 npm install
 npm start
 ```
@@ -234,11 +234,10 @@ ADMIN_PASSWORD=test123
 `-Dspring-boot.run.useTestClasspath=true` é necessário para o driver do H2
 (dependência `test`-scope) ficar disponível em runtime.
 
-Em outro terminal, suba o frontend normalmente (`npm start` dentro de
-`frontend/`, servindo em `http://localhost:4200`) e então rode a suíte:
+Em outro terminal, suba o frontend normalmente (`npm start` na raiz
+do repositório, servindo em `http://localhost:4200`) e então rode a suíte:
 
 ```bash
-cd frontend
 npm run e2e        # headless (roda localmente; não faz parte do pipeline)
 npm run e2e:open   # interativo, com o Test Runner do Cypress
 ```
@@ -252,13 +251,13 @@ já reseta tudo, já que o H2 é em memória.
 
 ```
 dvmotos/
-├── frontend/
-│   └── src/app/
-│       ├── core/            # Serviços, guards, interceptors
-│       ├── shared/          # Componentes compartilhados
-│       ├── features/        # Módulos de funcionalidades
-│       └── layout/          # Layout principal
-│
+├── src/app/
+│   ├── core/                # Serviços, guards, interceptors
+│   ├── shared/              # Componentes compartilhados
+│   ├── features/            # Módulos de funcionalidades
+│   └── layout/              # Layout principal
+├── cypress/                 # E2E
+├── docs/                    # TESTES.md, screenshots
 └── docker-compose.yml       # Frontend em container
 ```
 
@@ -322,7 +321,7 @@ In [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api): Java 21, Spring
 
 ### Prerequisites
 
-- Node.js 20+ (version in `frontend/.nvmrc`)
+- Node.js 20+ (version in `.nvmrc`)
 - To use the real API: the [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) repository and Docker (or JDK 21 and Maven)
 
 ### Option 1: Demo, no backend
@@ -337,7 +336,7 @@ cd dvmotos-api
 cp .env.example .env
 docker compose up -d --build
 
-cd ../dvmotos/frontend
+cd ../dvmotos
 npm install
 npm start
 ```
@@ -394,11 +393,10 @@ ADMIN_PASSWORD=test123
 `-Dspring-boot.run.useTestClasspath=true` is required so the H2 driver
 (a `test`-scoped dependency) is available at runtime.
 
-In another terminal, start the frontend normally (`npm start` inside
-`frontend/`, serving at `http://localhost:4200`) and then run the suite:
+In another terminal, start the frontend normally (`npm start` at the
+repository root, serving at `http://localhost:4200`) and then run the suite:
 
 ```bash
-cd frontend
 npm run e2e        # headless (runs locally; not part of the pipeline)
 npm run e2e:open   # interactive, with the Cypress Test Runner
 ```
@@ -412,13 +410,13 @@ already resets everything, since H2 is in-memory.
 
 ```
 dvmotos/
-├── frontend/
-│   └── src/app/
-│       ├── core/            # Services, guards, interceptors
-│       ├── shared/          # Shared components
-│       ├── features/        # Feature modules
-│       └── layout/          # Main layout
-│
+├── src/app/
+│   ├── core/                # Services, guards, interceptors
+│   ├── shared/              # Shared components
+│   ├── features/            # Feature modules
+│   └── layout/              # Main layout
+├── cypress/                 # E2E
+├── docs/                    # TESTES.md, screenshots
 └── docker-compose.yml       # Frontend in a container
 ```
 
