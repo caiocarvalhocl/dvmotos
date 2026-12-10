@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+.angular
+node_modules
+dist
+coverage
+cypress
+docs
+.env
+*.env

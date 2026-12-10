@@ -24,7 +24,7 @@ O projeto DV Motos possui uma suite completa de testes unitários para todos os 
 ## 📁 Estrutura de Testes
 
 ```
-frontend/src/app/core/services/
+src/app/core/services/
 ├── auth.service.ts
 ├── auth.service.spec.ts          ✅ 70+ testes
 ├── user.service.ts
@@ -48,7 +48,6 @@ frontend/src/app/core/services/
 ### 1️⃣ Rodar todos os testes (modo watch)
 
 ```bash
-cd frontend
 npm test
 ```
 

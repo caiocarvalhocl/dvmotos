@@ -7,7 +7,7 @@ import {
   ServiceOrderService,
   ServiceOrder,
   ServiceOrderItem,
-} from "../service-order.service";
+} from "./service-order.service";
 import { Page } from "@shared/types/Page";
 import { environment } from "@env/environment";
 

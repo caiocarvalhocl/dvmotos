@@ -4,7 +4,7 @@ import {
   HttpTestingController,
 } from "@angular/common/http/testing";
 import { Router } from "@angular/router";
-import { AuthService, LoginRequest, AuthResponse, User } from "../auth.service";
+import { AuthService, LoginRequest, AuthResponse, User } from "./auth.service";
 import { environment } from "@env/environment";
 
 describe("AuthService", () => {

@@ -3,7 +3,7 @@ import {
   HttpClientTestingModule,
   HttpTestingController,
 } from "@angular/common/http/testing";
-import { CategoryService, Category, Page } from "../category.service";
+import { CategoryService, Category, Page } from "./category.service";
 import { environment } from "@env/environment";
 
 describe("CategoryService", () => {

@@ -8,7 +8,7 @@ import {
   User,
   Page,
   ChangePasswordRequest,
-} from "../user.service";
+} from "./user.service";
 import { environment } from "@env/environment";
 
 describe("UserService", () => {

@@ -3,7 +3,7 @@ import {
   HttpClientTestingModule,
   HttpTestingController,
 } from "@angular/common/http/testing";
-import { VehicleService, Vehicle } from "../vehicle.service";
+import { VehicleService, Vehicle } from "./vehicle.service";
 import { Page } from "@shared/types/Page";
 import { environment } from "@env/environment";
 
