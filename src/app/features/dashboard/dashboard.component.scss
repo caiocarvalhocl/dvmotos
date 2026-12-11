@@ -92,7 +92,7 @@
   }
 
   a {
-    color: $primary-700;
+    color: var(--primary-700);
     font-weight: 600;
   }
 }
@@ -146,13 +146,13 @@
     }
 
     &.alert strong {
-      color: $secondary-700;
+      color: var(--notice-text);
     }
   }
 
   strong {
     margin-right: 0.25rem;
-    color: $text-primary;
+    color: var(--text-color);
     font-family: $font-display;
     font-size: 1.75rem;
   }

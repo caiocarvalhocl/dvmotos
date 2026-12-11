@@ -53,7 +53,8 @@
         (keydown.enter)="toggleSidebarMenu($event)"
       >
         <p-avatar
-          [label]="authService.currentUser()?.name?.charAt(0)"
+          [label]="avatar.photo() ? undefined : authService.currentUser()?.name?.charAt(0)"
+          [image]="avatar.photo()"
           shape="circle"
           styleClass="sidebar-avatar"
         ></p-avatar>
@@ -108,12 +109,21 @@
       </button>
 
       <div class="topbar-end">
+        <button
+          class="theme-toggle"
+          type="button"
+          (click)="theme.toggle()"
+          [attr.aria-label]="theme.dark() ? 'Usar tema claro' : 'Usar tema escuro'"
+        >
+          <i class="pi" [ngClass]="theme.dark() ? 'pi-sun' : 'pi-moon'"></i>
+        </button>
         <div class="topbar-user">
           <span class="topbar-user-name">{{
             authService.currentUser()?.name
           }}</span>
           <p-avatar
-            [label]="authService.currentUser()?.name?.charAt(0)"
+            [label]="avatar.photo() ? undefined : authService.currentUser()?.name?.charAt(0)"
+            [image]="avatar.photo()"
             shape="circle"
             styleClass="topbar-avatar"
           ></p-avatar>

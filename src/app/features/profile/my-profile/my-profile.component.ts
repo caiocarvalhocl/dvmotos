@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from "@angular/core";
+import { Component, OnInit, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
@@ -16,6 +16,7 @@ import {
   ChangePasswordRequest,
 } from "../../../core/services/user.service";
 import { AuthService } from "../../../core/services/auth.service";
+import { AvatarService } from "../../../core/services/avatar.service";
 import { Severity } from "@shared/types/Severity";
 import { FormFieldComponent } from "@shared/components/form-field/form-field.component";
 
@@ -40,6 +41,7 @@ import { FormFieldComponent } from "@shared/components/form-field/form-field.com
   styleUrls: ["./my-profile.component.scss"],
 })
 export class MyProfileComponent implements OnInit {
+  readonly avatar = inject(AvatarService);
   user: User = { name: "", email: "", role: "OPERADOR" };
   loading = signal(true);
   savingProfile = signal(false);
@@ -77,6 +79,24 @@ export class MyProfileComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  async onPhotoSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) {
+      return;
+    }
+    try {
+      await this.avatar.save(file);
+    } catch {
+      this.messageService.add({
+        severity: "error",
+        summary: "Erro",
+        detail: "Não foi possível usar essa imagem",
+      });
+    }
   }
 
   onSaveProfile(): void {

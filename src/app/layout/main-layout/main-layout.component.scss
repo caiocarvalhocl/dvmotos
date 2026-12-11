@@ -205,6 +205,7 @@ $topbar-height: 64px;
   background: linear-gradient(135deg, $secondary-400 0%, $secondary-600 100%);
   color: $primary-900;
   font-weight: 700;
+  overflow: hidden;
 }
 
 // =============================================
@@ -223,15 +224,15 @@ $topbar-height: 64px;
   position: sticky;
   top: 0;
   z-index: 900;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
+  background: var(--surface-card);
   border-bottom: 1px solid var(--surface-border);
   display: flex;
   align-items: center;
   padding: 0 1.5rem;
   overflow: visible;
 
-  .topbar-toggle {
+  .topbar-toggle,
+  .theme-toggle {
     background: none;
     border: none;
     color: var(--text-color);
@@ -254,6 +255,7 @@ $topbar-height: 64px;
     margin-left: auto;
     display: flex;
     align-items: center;
+    gap: 0.5rem;
   }
 
   .topbar-user {

@@ -25,14 +25,14 @@
     top: 50%;
     margin-top: -0.5rem;
     left: 0.75rem;
-    color: #6b7280;
+    color: var(--text-muted);
     z-index: 1;
   }
 }
 
 .search-input {
   width: 100%;
-  padding: 0.45rem 0 0.45rem 2.5rem;
+  padding: 0.65rem 0.75rem 0.65rem 2.5rem;
 
   @media (min-width: 768px) {
     width: 20rem;
@@ -45,8 +45,6 @@
 :host ::ng-deep {
   .status-dropdown {
     min-width: 9.75rem;
-    padding: 0.45rem 0 0.45rem 0.5rem;
-
     @media (min-width: 768px) {
       width: 15rem;
     }

@@ -37,10 +37,12 @@
 // =============================================
 // BASE
 // =============================================
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer reset {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html,
@@ -84,10 +86,16 @@ body {
   border-radius: 9px;
   font-weight: 600;
   padding: 0.55rem 1rem;
+  gap: 0.5rem;
   transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.05s;
 
   &:active {
     transform: translateY(1px);
+  }
+
+  .p-button-icon-left,
+  .p-button-icon-right {
+    margin: 0;
   }
 
   &.p-button-sm {
@@ -108,30 +116,25 @@ body {
     }
   }
 
-  &.p-button-primary {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    &:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
+  &:not(.p-button-text):not(.p-button-outlined) {
+    &.p-button-primary {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+      &:hover {
+        background: var(--primary-dark);
+        border-color: var(--primary-dark);
+      }
     }
-  }
-  &.p-button-secondary {
-    background: var(--secondary-color);
-    border-color: var(--secondary-color);
-    color: #{$neutral-900};
-    &:hover {
-      background: var(--secondary-dark);
-      border-color: var(--secondary-dark);
+    &.p-button-secondary {
+      background: var(--secondary-color);
+      border-color: var(--secondary-color);
+      color: #{$neutral-900};
+      &:hover {
+        background: var(--secondary-dark);
+        border-color: var(--secondary-dark);
+      }
     }
-  }
-  &.p-button-success {
-    background: var(--success-color);
-    border-color: var(--success-color);
-  }
-  &.p-button-danger {
-    background: var(--danger-color);
-    border-color: var(--danger-color);
   }
 }
 
@@ -142,8 +145,8 @@ body {
     padding: 0 0 1rem 0;
   }
   .p-datatable-thead > tr > th {
-    background: #{$neutral-50};
-    color: #{$text-secondary};
+    background: var(--surface-hover);
+    color: var(--text-secondary);
     font-weight: 600;
     font-size: 0.875rem;
     border-color: var(--surface-border);
@@ -156,11 +159,11 @@ body {
       border-color: var(--surface-border);
     }
     &:hover {
-      background: #{$primary-50};
+      background: var(--primary-50);
     }
     &.p-highlight {
-      background: #{$primary-100};
-      color: #{$primary-900};
+      background: var(--primary-100);
+      color: var(--text-color);
     }
   }
 }
@@ -170,12 +173,15 @@ body {
   .p-dialog-header {
     border-bottom: 1px solid var(--surface-border);
     border-radius: 12px 12px 0 0;
-    padding: 0.5rem;
+    padding: 1rem 1.25rem;
   }
   .p-dialog-footer {
     border-top: 1px solid var(--surface-border);
     border-radius: 0 0 12px 12px;
-    padding: 0.5rem;
+    padding: 0.75rem 1.25rem;
+  }
+  .p-dialog-content {
+    padding: 1rem 1.25rem;
   }
 }
 
@@ -183,9 +189,9 @@ body {
   .p-toast-message {
     border-radius: 8px;
     &.p-toast-message-success {
-      background: #{$primary-50};
+      background: var(--surface-card);
       border-left: 4px solid var(--primary-color);
-      color: #{$primary-900};
+      color: var(--text-color);
       .p-toast-message-icon,
       .p-toast-icon-close {
         color: var(--primary-color);
@@ -197,12 +203,12 @@ body {
 .p-tag {
   border-radius: 6px;
   &.p-tag-success {
-    background: #{$primary-100};
-    color: #{$primary-700};
+    background: var(--primary-100);
+    color: var(--primary-700);
   }
   &.p-tag-warning {
-    background: #{$secondary-100};
-    color: #{$secondary-700};
+    background: var(--notice-bg);
+    color: var(--notice-text);
   }
 }
 
@@ -313,16 +319,16 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
   &.status-active {
-    background-color: #{$primary-100};
-    color: #{$primary-700};
+    background-color: var(--primary-100);
+    color: var(--primary-700);
   }
   &.status-inactive {
-    background-color: #fee2e2;
-    color: #991b1b;
+    background-color: var(--danger-50);
+    color: var(--danger-text);
   }
   &.status-pending {
-    background-color: #{$secondary-100};
-    color: #{$secondary-700};
+    background-color: var(--notice-bg);
+    color: var(--notice-text);
   }
 }
 

@@ -41,15 +41,26 @@ label {
 
   ::ng-deep {
     input,
-    .p-inputtext,
+    textarea,
     .p-dropdown,
     .p-inputmask,
     .p-autocomplete,
     .p-inputnumber,
-    textarea,
     .p-password {
       width: 100%;
-      padding: 0.2rem;
+    }
+
+    input.p-inputtext,
+    textarea {
+      padding-block: 0.7rem;
+      padding-right: 0.85rem;
+    }
+  }
+
+  &:not(.has-icon) ::ng-deep {
+    input.p-inputtext,
+    textarea {
+      padding-left: 0.85rem;
     }
   }
 }

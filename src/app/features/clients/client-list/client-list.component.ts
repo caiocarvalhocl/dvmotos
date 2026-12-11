@@ -93,7 +93,7 @@ export class ClientListComponent implements OnInit {
       acceptLabel: `Sim, ${action}`,
       rejectLabel: "Cancelar",
       rejectButtonStyleClass: "p-button-text p-button-secondary",
-      acceptButtonStyleClass: "p-button-text p-button-primary text-white mx-2",
+      acceptButtonStyleClass: "p-button-primary mx-2",
       accept: () => this.toggleStatus(client),
     });
   }

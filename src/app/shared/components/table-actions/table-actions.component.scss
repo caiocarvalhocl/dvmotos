@@ -16,7 +16,7 @@
     &.btn-secondary {
       color: #64748b;
       &:hover {
-        background-color: #f1f5f9;
+        background-color: var(--surface-hover);
         color: #3b82f6;
       }
     }
@@ -25,7 +25,7 @@
     &.btn-danger {
       color: #ef4444;
       &:hover {
-        background-color: #fef2f2;
+        background-color: var(--surface-hover);
         color: #dc2626;
       }
     }
@@ -34,7 +34,7 @@
     &.btn-success {
       color: #22c55e;
       &:hover {
-        background-color: #f0fdf4;
+        background-color: var(--surface-hover);
         color: #16a34a;
       }
     }
