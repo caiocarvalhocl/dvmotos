@@ -1,5 +1,5 @@
 <div class="page-container narrow">
-  <div class="page-header">
+  <div class="page-header has-photo photo-service-orders">
     <div class="header-content">
       <h1>Ordens de Serviço</h1>
       <p class="text-muted">Gerencie as OS da oficina</p>
@@ -63,7 +63,7 @@
           </td>
           <td>{{ order.clientName }}</td>
           <td>
-            {{ order.vehiclePlate }}
+            <span class="plate">{{ order.vehiclePlate }}</span>
             <br />
             <small class="text-muted">{{ order.vehicleModel }}</small>
           </td>

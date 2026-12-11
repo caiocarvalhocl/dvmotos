@@ -22,9 +22,9 @@ import { environment } from "@env/environment";
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
-        background: #fff4d6;
-        color: #5c4400;
-        border-bottom: 1px solid #f0d58a;
+        background: var(--notice-bg);
+        color: var(--notice-text);
+        border-bottom: 1px solid var(--notice-border);
         font-size: 0.875rem;
       }
     `,

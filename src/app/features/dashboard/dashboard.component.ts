@@ -40,6 +40,11 @@ export class DashboardComponent implements OnInit {
   countVehicles = signal<number | null>(null);
   countPendingOrders = signal<number | null>(null);
   countLowStock = signal<number | null>(null);
+  orderStages = signal([
+    { label: "Abertas", count: null as number | null },
+    { label: "Em andamento", count: null as number | null },
+    { label: "Aguardando peças", count: null as number | null },
+  ]);
 
   // Lista de produtos com estoque baixo
   lowStockProducts = signal<Product[]>([]);
@@ -75,6 +80,10 @@ export class DashboardComponent implements OnInit {
       inProgress: this.serviceOrderService.countByStatus("IN_PROGRESS"),
       waitingParts: this.serviceOrderService.countByStatus("WAITING_PARTS"),
     }).subscribe(({ open, inProgress, waitingParts }) => {
+      const counts = [open.count, inProgress.count, waitingParts.count];
+      this.orderStages.update((stages) =>
+        stages.map((stage, i) => ({ ...stage, count: counts[i] })),
+      );
       this.countPendingOrders.set(
         open.count + inProgress.count + waitingParts.count,
       );

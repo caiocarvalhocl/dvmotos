@@ -114,10 +114,10 @@
 }
 
 .low-stock-row {
-  background-color: #fefce8 !important;
+  background-color: var(--warning-50) !important;
 
   &:hover {
-    background-color: #fef9c3 !important;
+    background-color: var(--notice-bg) !important;
   }
 }
 
@@ -173,8 +173,8 @@
   }
 
   &.badge-warning {
-    background: #fef3c7;
-    color: #d97706;
+    background: var(--notice-bg);
+    color: var(--notice-text);
   }
 }
 
@@ -221,8 +221,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #fef3c7;
-  color: #d97706;
+  background: var(--notice-bg);
+  color: var(--notice-text);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 500;

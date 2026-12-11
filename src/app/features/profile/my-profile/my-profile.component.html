@@ -21,7 +21,37 @@
       <div class="card form-card">
         <div class="profile-avatar-section">
           <div class="avatar-circle">
-            {{ getUserInitials() }}
+            @if (avatar.photo(); as photo) {
+              <img [src]="photo" alt="Sua foto de perfil" />
+            } @else {
+              {{ getUserInitials() }}
+            }
+          </div>
+          <div class="avatar-actions">
+            <button
+              pButton
+              type="button"
+              icon="pi pi-camera"
+              label="Alterar foto"
+              class="p-button-outlined p-button-sm"
+              (click)="photoInput.click()"
+            ></button>
+            @if (avatar.photo()) {
+              <button
+                pButton
+                type="button"
+                label="Remover"
+                class="p-button-text p-button-danger p-button-sm"
+                (click)="avatar.remove()"
+              ></button>
+            }
+            <input
+              #photoInput
+              type="file"
+              accept="image/*"
+              hidden
+              (change)="onPhotoSelected($event)"
+            />
           </div>
           <h2 class="mb-1 mt-3 font-bold">{{ user.name }}</h2>
           <p-tag

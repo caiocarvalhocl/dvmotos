@@ -9,7 +9,17 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <style>@layer reset, primeng;</style>
+  <link id="app-theme" rel="stylesheet" href="themes/lara-light-green/theme.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("dvmotos_theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.getElementById("app-theme").href = "themes/lara-" + theme + "-green/theme.css";
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

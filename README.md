@@ -23,9 +23,11 @@ Demo: https://caiocarvalhocl.github.io/dvmotos/ (login na própria tela)
   </tr>
   <tr>
     <td><img src="docs/screenshots/vehicle-form-validation.png" alt="Validação de placa no cadastro de veículo" width="420"/><br/><sub>Cadastro de veículo (validação de placa)</sub></td>
-    <td></td>
+    <td><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard no tema escuro" width="420"/><br/><sub>Tema escuro</sub></td>
   </tr>
 </table>
+
+Créditos das fotos: [docs/CREDITOS-IMAGENS.md](docs/CREDITOS-IMAGENS.md).
 
 ## 📋 Funcionalidades do MVP
 
@@ -188,9 +190,11 @@ Demo: https://caiocarvalhocl.github.io/dvmotos/ (credentials on the login screen
   </tr>
   <tr>
     <td><img src="docs/screenshots/vehicle-form-validation.png" alt="License plate validation on vehicle registration" width="420"/><br/><sub>Vehicle registration (plate validation)</sub></td>
-    <td></td>
+    <td><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode" width="420"/><br/><sub>Dark mode</sub></td>
   </tr>
 </table>
+
+Photo credits: [docs/CREDITOS-IMAGENS.md](docs/CREDITOS-IMAGENS.md).
 
 ## 📋 MVP Features
 

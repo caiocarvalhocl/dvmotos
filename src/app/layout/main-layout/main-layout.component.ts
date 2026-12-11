@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild, ChangeDetectorRef } from "@angular/core";
+import { Component, HostListener, OnInit, ViewChild, ChangeDetectorRef, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterOutlet, RouterLink, RouterLinkActive } from "@angular/router";
 import { ButtonModule } from "primeng/button";
@@ -8,6 +8,8 @@ import { TooltipModule } from "primeng/tooltip";
 import { MenuItem } from "primeng/api";
 import { AuthService } from "../../core/services/auth.service";
 import { TagModule } from "primeng/tag";
+import { AvatarService } from "../../core/services/avatar.service";
+import { ThemeService } from "../../core/services/theme.service";
 import { DemoBannerComponent } from "../../shared/components/demo-banner/demo-banner.component";
 
 @Component({
@@ -54,6 +56,9 @@ export class MainLayoutComponent implements OnInit {
   collapsed = false;
   mobileOpen = false;
   isMobile = false;
+
+  readonly avatar = inject(AvatarService);
+  readonly theme = inject(ThemeService);
 
   constructor(
     public authService: AuthService,
