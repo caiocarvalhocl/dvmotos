@@ -15,21 +15,12 @@
   </div>
 
   <div class="card">
-    <div class="os-filter">
+    <div class="table-header">
       <app-table-filter
         placeholder="Buscar por cliente ou placa..."
-        [showStatus]="false"
+        [statusOptions]="statusOptions"
         (filterChange)="onFilter($event)"
       ></app-table-filter>
-      <p-dropdown
-        [options]="statusOptions"
-        [(ngModel)]="selectedStatus"
-        (onChange)="onStatusChange()"
-        optionLabel="label"
-        optionValue="value"
-        placeholder="Filtrar por status"
-        styleClass="status-dropdown"
-      ></p-dropdown>
     </div>
 
     <p-table

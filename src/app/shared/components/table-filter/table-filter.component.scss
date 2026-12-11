@@ -1,24 +1,23 @@
+:host {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
 .filter-container {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 1rem;
   margin-bottom: 1.5rem;
   width: 100%;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-    align-items: center;
-  }
 }
 
 .search-wrapper {
   position: relative;
   display: block;
-  width: 100%;
-
-  @media (min-width: 768px) {
-    width: auto;
-  }
+  flex: 1;
+  max-width: 20rem;
 
   i {
     position: absolute;
@@ -34,23 +33,39 @@
   width: 100%;
   padding: 0.65rem 0.75rem 0.65rem 2.5rem;
 
-  @media (min-width: 768px) {
-    width: 20rem;
-  }
   &::placeholder {
     font-size: 0.9rem;
   }
 }
 
-:host ::ng-deep {
-  .status-dropdown {
-    min-width: 9.75rem;
-    @media (min-width: 768px) {
-      width: 15rem;
-    }
-  }
+.filter-button {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
 
-  .p-dropdown {
-    width: 100%;
+  &.has-filters::after {
+    content: "";
+    visibility: visible;
+    clip: auto;
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--secondary-color);
   }
+}
+
+.filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 15rem;
+}
+
+.filter-label {
+  font-weight: 600;
 }

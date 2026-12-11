@@ -13,7 +13,7 @@ describe('TableFilterComponent', () => {
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TableFilterComponent);
+    fixture = TestBed.createComponent(TableFilterComponent<boolean>);
     component = fixture.componentInstance;
   });
 
@@ -56,6 +56,15 @@ describe('TableFilterComponent', () => {
     component.selectedStatus = true;
     component.emitFilter();
     expect(component.filterChange.emit).toHaveBeenCalledWith({ search: 'abc', active: true });
+  });
+
+  it('should clear the status filter and emit', () => {
+    spyOn(component.filterChange, 'emit');
+    component.searchTerm = 'abc';
+    component.selectedStatus = false;
+    component.clearFilters();
+    expect(component.selectedStatus).toBeNull();
+    expect(component.filterChange.emit).toHaveBeenCalledWith({ search: 'abc', active: null });
   });
 
   it('should unsubscribe on destroy', () => {

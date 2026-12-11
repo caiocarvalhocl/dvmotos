@@ -1,13 +1,11 @@
 import { Component, OnInit, signal } from "@angular/core";
 import { CommonModule, CurrencyPipe, DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
-import { FormsModule } from "@angular/forms";
 import { TableModule } from "primeng/table";
 import { ButtonModule } from "primeng/button";
 import { TagModule } from "primeng/tag";
 import { ToastModule } from "primeng/toast";
 import { TooltipModule } from "primeng/tooltip";
-import { DropdownModule } from "primeng/dropdown";
 import { ConfirmDialogModule } from "primeng/confirmdialog";
 import { ConfirmationService, MessageService } from "primeng/api";
 import {
@@ -30,13 +28,11 @@ import { TableLazyLoadEvent } from "primeng/table";
   imports: [
     CommonModule,
     RouterLink,
-    FormsModule,
     TableModule,
     ButtonModule,
     TagModule,
     ToastModule,
     TooltipModule,
-    DropdownModule,
     ConfirmDialogModule,
     CurrencyPipe,
     DatePipe,
@@ -45,17 +41,16 @@ import { TableLazyLoadEvent } from "primeng/table";
   ],
   providers: [ConfirmationService, MessageService],
   templateUrl: "./service-order-list.component.html",
-  styleUrls: ["./service-order-list.component.scss"],
 })
 export class ServiceOrderListComponent implements OnInit {
   orders = signal<ServiceOrder[]>([]);
   loading = signal(false);
   totalRecords = signal(0);
 
-  currentFilter: FilterState = { search: "", active: null };
+  currentFilter: FilterState<ServiceOrderStatus> = { search: "", active: null };
   selectedStatus: ServiceOrderStatus | null = null;
 
-  statusOptions = [
+  statusOptions: { label: string; value: ServiceOrderStatus | null }[] = [
     { label: "Todos os Status", value: null },
     { label: "Abertas", value: "OPEN" },
     { label: "Em Andamento", value: "IN_PROGRESS" },
@@ -74,12 +69,9 @@ export class ServiceOrderListComponent implements OnInit {
     this.loadOrders({ first: 0, rows: 20 });
   }
 
-  onFilter(filter: FilterState): void {
+  onFilter(filter: FilterState<ServiceOrderStatus>): void {
     this.currentFilter = filter;
-    this.loadOrders({ first: 0, rows: 20 });
-  }
-
-  onStatusChange(): void {
+    this.selectedStatus = filter.active;
     this.loadOrders({ first: 0, rows: 20 });
   }
 
