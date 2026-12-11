@@ -11,14 +11,41 @@
   </span>
 
   @if (showStatus) {
-    <p-dropdown
-      [options]="statusOptions"
-      [(ngModel)]="selectedStatus"
-      (onChange)="emitFilter()"
-      optionLabel="label"
-      optionValue="value"
-      placeholder="Filtrar por status"
-      styleClass="status-dropdown"
-    ></p-dropdown>
+    <button
+      pButton
+      type="button"
+      icon="pi pi-filter"
+      class="p-button-outlined filter-button"
+      [class.has-filters]="selectedStatus !== null"
+      [attr.aria-label]="
+        selectedStatus !== null ? 'Filtros (1 ativo)' : 'Filtros'
+      "
+      aria-haspopup="dialog"
+      (click)="panel.toggle($event)"
+    ></button>
+
+    <p-overlayPanel #panel>
+      <div class="filter-panel">
+        <span class="filter-label">Status</span>
+        <p-dropdown
+          [options]="statusOptions"
+          [(ngModel)]="selectedStatus"
+          (onChange)="emitFilter()"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Todos os Status"
+          ariaLabel="Status"
+          styleClass="status-dropdown"
+        ></p-dropdown>
+        <button
+          pButton
+          type="button"
+          label="Limpar filtros"
+          class="p-button-text p-button-sm"
+          [disabled]="selectedStatus === null"
+          (click)="clearFilters()"
+        ></button>
+      </div>
+    </p-overlayPanel>
   }
 </div>

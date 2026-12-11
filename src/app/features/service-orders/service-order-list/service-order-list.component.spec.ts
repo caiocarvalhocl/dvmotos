@@ -76,10 +76,10 @@ describe("ServiceOrderListComponent", () => {
     expect(serviceOrderService.findAll).toHaveBeenCalledWith(0, 20, "honda", null);
   });
 
-  it("should reload when the status filter changes", () => {
+  it("should reload with the chosen status", () => {
     serviceOrderService.findAll.calls.reset();
-    component.onStatusChange();
-    expect(serviceOrderService.findAll).toHaveBeenCalled();
+    component.onFilter({ search: "", active: "OPEN" });
+    expect(serviceOrderService.findAll).toHaveBeenCalledWith(0, 20, "", "OPEN");
   });
 
   it("should show an error toast when loading fails", () => {

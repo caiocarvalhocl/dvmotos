@@ -9,6 +9,8 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { InputTextModule } from "primeng/inputtext";
 import { DropdownModule } from "primeng/dropdown";
+import { ButtonModule } from "primeng/button";
+import { OverlayPanelModule } from "primeng/overlaypanel";
 import {
   Subject,
   Subscription,
@@ -16,31 +18,38 @@ import {
   distinctUntilChanged,
 } from "rxjs";
 
-export interface FilterState {
+export interface FilterState<T = boolean> {
   search: string;
-  active: boolean | null;
+  active: T | null;
 }
 
 @Component({
   selector: "app-table-filter",
   standalone: true,
-  imports: [CommonModule, FormsModule, InputTextModule, DropdownModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    InputTextModule,
+    DropdownModule,
+    ButtonModule,
+    OverlayPanelModule,
+  ],
   templateUrl: "./table-filter.component.html",
   styleUrls: ["./table-filter.component.scss"],
 })
-export class TableFilterComponent implements OnDestroy {
+export class TableFilterComponent<T = boolean> implements OnDestroy {
   @Input() placeholder = "Pesquisar...";
   @Input() showStatus = true;
 
-  @Output() filterChange = new EventEmitter<FilterState>();
+  @Output() filterChange = new EventEmitter<FilterState<T>>();
 
   searchTerm = "";
-  selectedStatus: boolean | null = null; // Começa como 'Todos' (null)
+  selectedStatus: T | null = null;
 
-  statusOptions = [
+  @Input() statusOptions: { label: string; value: T | null }[] = [
     { label: "Todos os Status", value: null },
-    { label: "Ativos", value: true },
-    { label: "Inativos", value: false },
+    { label: "Ativos", value: true as T },
+    { label: "Inativos", value: false as T },
   ];
 
   private searchSubject = new Subject<string>();
@@ -57,6 +66,11 @@ export class TableFilterComponent implements OnDestroy {
 
   onSearchChange(term: string): void {
     this.searchSubject.next(term);
+  }
+
+  clearFilters(): void {
+    this.selectedStatus = null;
+    this.emitFilter();
   }
 
   // Método unificado que emite o estado atual
