@@ -58,6 +58,10 @@ $danger: #ef4444;
 $info: #3b82f6;
 $info-dark: #1d4ed8;
 
+$font-body: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-display: "Barlow Semi Condensed", "Barlow", sans-serif;
+$plate-blue: #003399;
+
 // =============================================
 // SEMANTIC TOKENS (aliases)
 // =============================================
@@ -73,19 +77,19 @@ $color-secondary-dark: $secondary-500;
 $color-secondary-light: $secondary-300;
 
 // Surface
-$surface-ground: #f8fafc;
+$surface-ground: #f1f4f1;
 $surface-card: #ffffff;
-$surface-border: $neutral-200;
+$surface-border: #dbe2db;
 $surface-hover: $neutral-100;
 
 // Text
-$text-primary: $neutral-900;
-$text-secondary: $neutral-600;
-$text-muted: $neutral-400;
+$text-primary: #17201b;
+$text-secondary: #49564e;
+$text-muted: #66736b;
 $text-inverse: #ffffff;
 
 // Sidebar
-$sidebar-bg: $primary-900;
+$sidebar-bg: #0f2418;
 $sidebar-text: $neutral-300;
 $sidebar-text-active: $secondary-400;
 $sidebar-hover: rgba(255, 255, 255, 0.05);

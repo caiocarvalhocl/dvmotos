@@ -1,6 +1,7 @@
 @use "./styles/variables" as *;
 @use "./styles/lists" as *;
 @use "./styles/forms" as *;
+@use "./styles/workshop";
 
 // =============================================
 // CSS VARIABLES (runtime)
@@ -46,14 +47,8 @@ html,
 body {
   height: 100%;
   overflow-x: hidden;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 14px;
+  font-family: $font-body;
+  font-size: 15px;
   background-color: var(--surface-ground);
   color: var(--text-color);
 }
@@ -78,11 +73,8 @@ body {
 .card {
   background: var(--surface-card);
   border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow:
-    0 1px 2px 0 rgb(16 24 40 / 0.04),
-    0 1px 3px 0 rgb(16 24 40 / 0.06);
+  border-radius: 10px;
+  padding: 1.25rem;
 }
 
 // =============================================
@@ -153,9 +145,7 @@ body {
     background: #{$neutral-50};
     color: #{$text-secondary};
     font-weight: 600;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 0.875rem;
     border-color: var(--surface-border);
     padding: 0.85rem 1rem;
   }

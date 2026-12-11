@@ -1,5 +1,5 @@
 <div class="page-container wide">
-  <div class="page-header">
+  <div class="page-header has-photo photo-vehicles">
     <div>
       <h1>Veículos</h1>
       <p class="text-muted">Gerencie os veículos da oficina</p>
@@ -41,7 +41,7 @@
       <ng-template pTemplate="body" let-vehicle>
         <tr>
           <td>
-            <span class="font-bold">{{ vehicle.licensePlate }}</span>
+            <span class="plate">{{ vehicle.licensePlate }}</span>
           </td>
           <td>{{ vehicle.brand }} {{ vehicle.model }}</td>
           <td>{{ vehicle.year || "-" }}</td>

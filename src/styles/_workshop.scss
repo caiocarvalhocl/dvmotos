@@ -1,0 +1,101 @@
+@use "./variables" as *;
+
+body .p-component {
+  font-family: $font-body;
+}
+
+h1,
+h2,
+h3,
+.page-header h1 {
+  font-family: $font-display;
+  letter-spacing: 0;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid $secondary-500;
+  outline-offset: 2px;
+}
+
+.page-header.has-photo {
+  min-height: 168px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: $sidebar-bg;
+  background-size: cover;
+  background-position: center;
+
+  h1,
+  p,
+  p.text-muted {
+    color: #fff;
+  }
+
+  .btn-new {
+    background: $secondary-400;
+    border-color: $secondary-400;
+    color: $text-primary;
+    padding: 0.55rem 1rem;
+  }
+}
+
+$photo-shade: linear-gradient(90deg, rgba(10, 28, 18, 0.9) 20%, rgba(10, 28, 18, 0.35));
+
+.page-header.photo-clients {
+  background-image: $photo-shade, url("../assets/images/clients.webp");
+}
+
+.page-header.photo-vehicles {
+  background-image: $photo-shade, url("../assets/images/vehicles.webp");
+}
+
+.page-header.photo-categories {
+  background-image: $photo-shade, url("../assets/images/categories.webp");
+}
+
+.page-header.photo-products {
+  background-image: $photo-shade, url("../assets/images/products.webp");
+}
+
+.page-header.photo-service-orders {
+  background-image: $photo-shade, url("../assets/images/service-orders.webp");
+}
+
+.plate {
+  display: inline-block;
+  min-width: 7.5rem;
+  border: 2px solid $text-primary;
+  border-radius: 5px;
+  background: #fff;
+  color: $text-primary;
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &::before {
+    content: "BRASIL";
+    display: block;
+    background: $plate-blue;
+    color: #fff;
+    font-size: 0.55rem;
+    line-height: 1.6;
+    letter-spacing: 0.2em;
+  }
+}
+
+.p-datatable-wrapper {
+  overflow-x: auto;
+}

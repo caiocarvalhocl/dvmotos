@@ -1,250 +1,169 @@
-// Estilos específicos do Dashboard.
-// Layout de página (page-container, page-header), card, empty-state, text-muted,
-// font-bold e outras utilitárias são herdadas de src/styles/_lists.scss e styles.scss.
+@use "../../../styles/variables" as *;
 
-// =============================================
-// WELCOME BADGE
-// =============================================
-.welcome-badge {
+.hero {
+  position: relative;
   display: flex;
+  align-items: flex-end;
+  min-height: 300px;
+  margin-bottom: 2rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: $sidebar-bg;
+  color: #fff;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(80deg, rgba(10, 28, 18, 0.92) 30%, rgba(10, 28, 18, 0.2));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1;
+  }
+
+  p {
+    margin: 0.5rem 0 1.5rem;
+    font-size: 1.15rem;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-action {
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--primary-50);
-  color: var(--primary-700);
-  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  color: #fff;
   font-weight: 600;
-  font-size: 0.875rem;
+  text-decoration: none;
 
-  i {
-    font-size: 1rem;
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  &.primary {
+    border-color: $secondary-400;
+    background: $secondary-400;
+    color: $text-primary;
+
+    &:hover {
+      background: $secondary-300;
+    }
   }
 }
 
-// =============================================
-// SEÇÕES
-// =============================================
 .dash-section {
   margin-bottom: 2rem;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.dash-section-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-color);
-  margin: 0 0 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .dash-section-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  gap: 1rem;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 
-  .dash-section-title {
-    margin: 0;
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  a {
+    color: $primary-700;
+    font-weight: 600;
   }
 }
 
-// =============================================
-// AÇÕES RÁPIDAS
-// =============================================
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.action-card {
+.stages {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.35rem;
-  background: var(--surface-card);
+  list-style: none;
   border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  text-decoration: none;
-  color: var(--text-color);
-  box-shadow:
-    0 1px 2px 0 rgb(16 24 40 / 0.04),
-    0 1px 3px 0 rgb(16 24 40 / 0.06);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    border-color 0.15s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.1);
-    border-color: var(--primary-color);
-  }
-
-  .action-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    i {
-      font-size: 1.35rem;
-      color: var(--text-inverse);
-    }
-  }
-
-  .action-content {
-    flex: 1;
-    min-width: 0;
-
-    h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 0 0 0.15rem;
-      color: var(--text-color);
-    }
-
-    p {
-      font-size: 0.825rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-  }
-
-  .action-arrow {
-    color: var(--text-muted);
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-
-  &:hover .action-arrow {
-    transform: translateX(3px);
-    color: var(--primary-color);
-  }
-
-  // Variantes de cor no ícone.
-  &.action-primary .action-icon {
-    background: linear-gradient(
-      135deg,
-      var(--primary-color) 0%,
-      var(--primary-dark) 100%
-    );
-  }
-
-  &.action-secondary .action-icon {
-    background: linear-gradient(
-      135deg,
-      var(--secondary-color) 0%,
-      var(--secondary-dark) 100%
-    );
-
-    i {
-      color: var(--text-color);
-    }
-  }
-
-  &.action-accent .action-icon {
-    background: linear-gradient(135deg, var(--info-color) 0%, var(--info-dark) 100%);
-  }
-}
-
-// =============================================
-// STATS
-// =============================================
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.stat-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.35rem;
+  border-radius: 10px;
   background: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  text-decoration: none;
-  color: var(--text-color);
   overflow: hidden;
-  box-shadow:
-    0 1px 2px 0 rgb(16 24 40 / 0.04),
-    0 1px 3px 0 rgb(16 24 40 / 0.06);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.1);
-  }
-
-  .stat-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    i {
-      font-size: 1.35rem;
-      color: var(--text-inverse);
-    }
-
-    &.stat-icon-primary {
-      background: var(--primary-color);
-    }
-    &.stat-icon-secondary {
-      background: var(--secondary-color);
-
-      i {
-        color: var(--text-color);
-      }
-    }
-    &.stat-icon-info {
-      background: var(--info-color);
-    }
-    &.stat-icon-warning {
-      background: var(--warning-color);
-    }
-  }
-
-  .stat-content {
+  li {
+    position: relative;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    min-width: 0;
+    padding: 1rem 1.5rem;
 
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-color);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.825rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    + li::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -7px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--surface-border);
+      border-right: 2px solid var(--surface-border);
+      transform: translateY(-50%) rotate(45deg);
     }
   }
 
-  // Card em destaque quando há alerta (estoque baixo > 0).
-  &.stat-card-alert {
-    border-color: var(--warning-color);
-    background: var(--warning-50);
+  strong {
+    font-family: $font-display;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+
+  a {
+    color: var(--text-secondary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.alert strong {
+      color: $secondary-700;
+    }
+  }
+
+  strong {
+    margin-right: 0.25rem;
+    color: $text-primary;
+    font-family: $font-display;
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .stages {
+    flex-direction: column;
+
+    li + li::before {
+      display: none;
+    }
   }
 }
