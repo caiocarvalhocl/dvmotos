@@ -115,11 +115,11 @@ export class UserListComponent implements OnInit {
         });
         this.loadUsers({ first: 0, rows: 20 });
       },
-      error: () => {
+      error: (err) => {
         this.messageService.add({
           severity: "error",
           summary: "Erro",
-          detail: "Não foi possível alterar o status do usuário",
+          detail: err.error?.message || "Não foi possível alterar o status do usuário",
         });
       },
     });
