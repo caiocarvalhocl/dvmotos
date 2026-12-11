@@ -48,20 +48,12 @@ type Entity = { id?: number; active?: boolean };
  */
 export class DemoBackend {
   private db: DemoDatabase = createDemoDatabase();
-  private nextId = {
-    users: 100,
-    categories: 100,
-    clients: 100,
-    vehicles: 100,
-    products: 100,
-    orders: 100,
-    items: 1000,
-    movements: 100,
-  };
+  private nextId = this.firstFreeIds();
 
   /** Restores the seed data. Mostly useful in tests. */
   reset(): void {
     this.db = createDemoDatabase();
+    this.nextId = this.firstFreeIds();
   }
 
   handle(req: DemoRequest): DemoResponse {
@@ -446,6 +438,21 @@ export class DemoBackend {
   }
 
   // ------------------------------------------------------------- helpers
+
+  private firstFreeIds() {
+    const after = (list: { id?: number }[]) =>
+      list.reduce((max, e) => Math.max(max, e.id ?? 0), 0) + 1;
+    return {
+      users: after(this.db.users),
+      categories: after(this.db.categories),
+      clients: after(this.db.clients),
+      vehicles: after(this.db.vehicles),
+      products: after(this.db.products),
+      orders: after(this.db.orders),
+      items: after(this.db.orders.flatMap((o) => o.items ?? [])),
+      movements: after(this.db.movements),
+    };
+  }
 
   private paginate<T>(list: T[], params: DemoRequest["params"]): Page<T> {
     const size = Math.max(Number(params["size"] ?? 20), 1);
