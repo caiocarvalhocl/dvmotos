@@ -281,7 +281,13 @@ export class DemoBackend {
       if (method === "POST" && !rest[2]) {
         const { type, quantity, reason } = req.body ?? {};
         const qty = Number(quantity);
-        if (!qty || qty <= 0) return badRequest("Quantidade inválida");
+        if (
+          quantity == null ||
+          Number.isNaN(qty) ||
+          qty < 0 ||
+          (qty === 0 && type !== "ADJUSTMENT")
+        )
+          return badRequest("Quantidade inválida");
         const previous = product.stockQuantity;
         let next = previous;
         if (type === "IN") next = previous + qty;

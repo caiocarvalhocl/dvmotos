@@ -147,6 +147,43 @@ describe("DemoBackend", () => {
       expect(total()).toBe(movementsBefore + 1);
     });
 
+    it("adjusts the stock to zero and records both balances", () => {
+      const before = (call("GET", "/products/1").body as { stockQuantity: number })
+        .stockQuantity;
+
+      const res = call("POST", "/products/1/stock", {
+        body: { type: "ADJUSTMENT", quantity: 0 },
+      });
+
+      expect(res.status).toBe(201);
+      expect(res.body).toEqual(
+        jasmine.objectContaining({ previousQuantity: before, newQuantity: 0 }),
+      );
+      expect(
+        (call("GET", "/products/1").body as { stockQuantity: number }).stockQuantity,
+      ).toBe(0);
+    });
+
+    it("refuses zero on entries and outputs", () => {
+      for (const type of ["IN", "OUT"]) {
+        const res = call("POST", "/products/1/stock", {
+          body: { type, quantity: 0 },
+        });
+
+        expect(res.status).toBe(400);
+      }
+    });
+
+    it("refuses a negative or missing quantity", () => {
+      for (const quantity of [-1, null, undefined, "abc"]) {
+        const res = call("POST", "/products/1/stock", {
+          body: { type: "ADJUSTMENT", quantity },
+        });
+
+        expect(res.status).toBe(400);
+      }
+    });
+
     it("refuses an output larger than the stock", () => {
       const res = call("POST", "/products/1/stock", {
         body: { type: "OUT", quantity: 9999 },

@@ -58,7 +58,11 @@
       </p-card>
 
       <!-- Movement Form Card -->
-      <p-card header="Nova Movimentação" styleClass="movement-form-card" class="area-form">
+      <p-card
+        header="Nova Movimentação"
+        styleClass="movement-form-card"
+        class="area-form"
+      >
         <form (ngSubmit)="onSubmit()" #movementForm="ngForm">
           <div class="formgrid grid">
             <app-form-field
@@ -88,7 +92,7 @@
                 id="quantity"
                 [(ngModel)]="quantity"
                 name="quantity"
-                [min]="1"
+                [min]="0"
                 required
                 styleClass="w-full"
               ></p-inputNumber>
@@ -121,7 +125,11 @@
       </p-card>
 
       <!-- History Table -->
-      <p-card header="Histórico de Movimentações" styleClass="history-card" class="area-history">
+      <p-card
+        header="Histórico de Movimentações"
+        styleClass="history-card"
+        class="area-history"
+      >
         <p-table
           [value]="movements()"
           [paginator]="true"
@@ -156,7 +164,10 @@
               </td>
               <td>{{ mov.previousQuantity }}</td>
               <td>{{ mov.newQuantity }}</td>
-              <td>{{ mov.reason || "-" }}</td>
+              <td [title]="mov.reason || ''">
+                {{ (mov.reason | slice: 0 : 50) || "-"
+                }}{{ mov.reason?.length > 50 ? "…" : "" }}
+              </td>
               <td>{{ mov.userName || "-" }}</td>
             </tr>
           </ng-template>
@@ -173,3 +184,4 @@
   }
 </div>
 <p-toast></p-toast>
+

@@ -108,7 +108,7 @@ export class StockMovementComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (!this.quantity || this.quantity <= 0) {
+    if (this.quantity <= 0 && this.movementType !== "ADJUSTMENT") {
       this.messageService.add({
         severity: "warn",
         summary: "Atenção",
