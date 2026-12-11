@@ -1,126 +1,14 @@
-# DV Motos
+# 🏍️ DV Motos - Sistema de Gestão
+
+**🇧🇷 [Português](#-dv-motos---sistema-de-gestão) | 🇺🇸 [English](#-dv-motos---management-system)**
 
 [![CI](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/ci.yml/badge.svg)](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/ci.yml)
 [![Security](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/security.yml/badge.svg)](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/security.yml)
 [![Monitor](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/monitor.yml/badge.svg)](https://github.com/caiocarvalhocl/dvmotos/actions/workflows/monitor.yml)
 
-Aplicação publicada: https://caiocarvalhocl.github.io/dvmotos/ (login de demonstração na própria tela)
-
-Trabalho final de Integração Contínua (UTFPR). A SPA avaliada é o frontend em modo demo; o backend vive em outro repositório ([dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api)) e não faz parte do deploy.
-
-## 1. Sobre o projeto
-
-Sistema de gestão para oficina de motos: clientes, veículos, estoque e ordens de serviço. O frontend é uma SPA Angular 17. O modo demo responde todas as chamadas HTTP com uma API em memória (`src/app/core/demo`), então a versão publicada funciona sem backend.
-
-## 2. Serviço proposto
-
-Painel para uma oficina controlar atendimentos de ponta a ponta. A versão pública é uma demonstração navegável e reserva um espaço para anúncios (banner do modo demo), como previsto na proposta de monetização.
-
-## 3. Funcionalidades
-
-Login, dashboard, cadastro de clientes e veículos (com validação de placa antiga e Mercosul), produtos e categorias, movimentação de estoque e ciclo de vida da ordem de serviço (aberta, em andamento, concluída, cancelada).
-
-## 4. Tecnologias utilizadas
-
-Angular 17 (standalone components), PrimeNG 17, TypeScript, Karma/Jasmine, Cypress, ESLint, GitHub Actions, GitHub Pages, Docker/nginx e GHCR. O backend (Java 21, Spring Boot 3.2, PostgreSQL) fica em [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api) e não é publicado.
-
-## 5. Arquitetura da aplicação
-
-```
-Navegador -> SPA Angular -> HttpClient -> demoBackendInterceptor -> dados em memória (demo-data.ts)
-```
-
-No build `demo`, `environment.demo.ts` substitui `environment.ts` (`fileReplacements` em `angular.json`) e liga o interceptor, que responde as requisições em vez de enviá-las. Em desenvolvimento normal, a SPA conversa com a API Spring Boot.
-
-## 6. Estratégia de branches e versionamento
-
-- `main` é protegida: só recebe código por Pull Request com os checks do CI aprovados, a regra vale também para o administrador, e force push e exclusão são bloqueados.
-- Branches curtas por assunto, com prefixo do tipo de mudança: `feat/`, `fix/`, `chore/`, `ci/`.
-- Commits no padrão Conventional Commits (`feat(frontend): ...`, `ci: ...`, `fix: ...`).
-- Cada PR é mesclado com merge commit, o que preserva o histórico da branch.
-- A imagem Docker recebe como tag o SHA do commit (e `latest` na `main`), que identifica a versão publicada.
-
-## 7. Pipeline CI/CD
-
-```
-PR/push -> Lint, Testes + cobertura, Audit, Security (em paralelo)
-Lint + Testes -> Build
-Build + Audit + Security -> Deploy (só push na main)
-Lint + Testes + Audit + Security -> Docker (publica no GHCR só em push na main)
-```
-
-| Workflow | Arquivo | Gatilho | Função |
-|----------|---------|---------|--------|
-| CI | `.github/workflows/ci.yml` | PR e push na `main` | lint, testes, audit, build, segurança, imagem Docker e deploy |
-| Security | `.github/workflows/security.yml` | chamado pelo CI, semanal e manual | CodeQL, gitleaks e revisão de dependências |
-| Monitor | `.github/workflows/monitor.yml` | a cada 30 min | health check da aplicação publicada |
-
-Os jobs `quality` (lint) e `test` rodam em paralelo; `build` depende dos dois. O job `security` chama `security.yml`. `docker` depende de `quality`, `test`, `audit` e `security`. `deploy` só roda em push na `main` e depende de `build`, `audit` e `security`. Uma falha em qualquer um deles, ou em lint e testes (dos quais o `build` depende), impede o deploy. O `docker` não está entre as dependências do `deploy`. Em pull requests, `Docker image` é verificação obrigatória da proteção da `main`, então uma imagem que não constrói impede o merge.
-
-## 8. Testes automatizados
-
-- Unitários: Karma/Jasmine (`npm run test:coverage`).
-- Cobertura mínima aplicada em `karma.conf.js` (statements 85, branches 65). Abaixo disso o job `test` falha.
-- E2E: Cypress (`cypress/e2e`), executado localmente contra o dvmotos-api com H2 isolado (ver anexo).
-- O relatório de cobertura é publicado como artefato `coverage-report` em cada execução.
-
-## 9. Qualidade de código
-
-`npm run lint` (angular-eslint) roda no job `quality`. O CodeQL faz a análise estática de segurança sobre o código TypeScript. Os limites de tamanho de bundle ficam em `angular.json` (budgets).
-
-## 10. Segurança
-
-| Controle | Ferramenta | Por que |
-|----------|-----------|---------|
-| SAST | CodeQL | integrado ao GitHub, sem custo em repositório público; o job falha com alerta aberto alto ou crítico |
-| Secret scanning | gitleaks (histórico completo) | varre todos os commits em cada execução, não só o diff do PR |
-| Análise de dependências | `npm audit` no CI e Dependency Review no PR | o audit olha o lockfile atual; o review bloqueia dependências vulneráveis novas |
-| Atualização de dependências | Dependabot (npm e Actions) | PRs semanais de atualização |
-
-Secrets e variáveis: nenhuma credencial fica no código. As do backend ficam no `.env` do dvmotos-api (fora do Git). Os workflows usam só o `GITHUB_TOKEN` com permissões mínimas por job.
-
-Achado no histórico: o gitleaks encontrou um `JWT_SECRET` de exemplo escrito no `docker-compose.yml` do primeiro commit. Ele foi substituído por `${JWT_SECRET}` em abril de 2026, quando o backend ainda ficava aqui. O valor antigo continua no histórico público, por isso não pode ser usado em nenhum ambiente. A ocorrência, e só ela, está liberada em `.gitleaksignore`.
-
-Limitação conhecida: o `npm audit` aponta vulnerabilidades altas no Angular 17 (`@angular/core <= 19.2.25`), corrigíveis apenas com a migração de major. O gate do pipeline falha em severidade crítica; as altas aparecem no relatório informativo do job `audit` e dependem da atualização do framework.
-
-## 11. Build e artefatos
-
-- Comando: `npm run build:demo -- --base-href /dvmotos/`. O build de produção (`npm run build`) é validado dentro do job `docker`.
-- Artefato: o conteúdo de `dist/dvmotos-frontend/browser` (`index.html`, `chunk-*.js`, `main-*.js`, estilos e `favicon.svg`).
-- Etapa: o job `build` gera o build demo, copia `index.html` para `404.html` (fallback de rotas da SPA no Pages) e publica o artefato `dvmotos-frontend-dist`, guardado por 90 dias.
-- Publicação: o job `deploy` baixa esse mesmo artefato e o envia ao GitHub Pages, sem refazer o build.
-
-## 12. Deploy
-
-Automático a cada push na `main`, via `actions/deploy-pages`. URL: https://caiocarvalhocl.github.io/dvmotos/.
-
-## 13. Monitoramento e observabilidade
-
-O workflow `monitor.yml` roda a cada 30 minutos (e sob demanda por `workflow_dispatch`). Ele acessa a URL pública com até 3 tentativas, exige HTTP 200 e o texto "DV Motos" no HTML. Se falhar, a execução fica vermelha no histórico do Actions e uma Issue com o rótulo `outage` é aberta (sem duplicar). Quando a aplicação volta, a Issue é fechada.
-
-CI/CD responde se uma nova versão pode ser entregue; o monitor responde se a versão já publicada continua no ar.
-
-## 14. Docker (opcional)
-
-`Dockerfile` faz o build em Node 20 e serve os arquivos com nginx (`nginx.conf`). O job `docker` constrói a imagem em todo PR e publica em `ghcr.io/caiocarvalhocl/dvmotos-frontend` nos pushes da `main`.
-
-```bash
-docker run -p 4200:80 ghcr.io/caiocarvalhocl/dvmotos-frontend:latest
-```
-
-Essa imagem usa o build de produção, que espera a API real; para ver a demo sem backend use o link publicado.
-
-## 15. Evidências
-
-- Execuções do pipeline: https://github.com/caiocarvalhocl/dvmotos/actions
-- Pull Requests: https://github.com/caiocarvalhocl/dvmotos/pulls
-- Aplicação: https://caiocarvalhocl.github.io/dvmotos/
-
----
-
-# Anexo: documentação do sistema completo
-
 Sistema de gestão para oficina mecânica de motocicletas.
+
+Demo: https://caiocarvalhocl.github.io/dvmotos/ (login na própria tela)
 
 ## 📸 Screenshots
 
@@ -263,6 +151,12 @@ dvmotos/
 
 A API (controllers, serviços, entidades, migrations Flyway, endpoints e variáveis de ambiente) está documentada no [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api).
 
+## ⚙️ CI/CD
+
+- `ci.yml`: em PRs e na `main`, roda lint, testes com cobertura mínima (`karma.conf.js`), build, `npm audit`, CodeQL, gitleaks, revisão de dependências e build da imagem Docker. Na `main`, publica a imagem no GHCR e faz o deploy da demo no GitHub Pages.
+- `monitor.yml`: verifica a demo a cada 30 minutos e abre uma issue com o rótulo `outage` se ela não responder.
+- O `npm audit` aponta vulnerabilidades altas no Angular 17, corrigidas só em uma versão major. O pipeline falha apenas em severidade crítica.
+
 ## 🤝 Contribuição
 
 1. Fork o projeto
@@ -278,6 +172,8 @@ A API (controllers, serviços, entidades, migrations Flyway, endpoints e variáv
 **🇧🇷 [Português](#-dv-motos---sistema-de-gestão) | 🇺🇸 [English](#-dv-motos---management-system)**
 
 Management system for a motorcycle repair shop.
+
+Demo: https://caiocarvalhocl.github.io/dvmotos/ (credentials on the login screen)
 
 ## 📸 Screenshots
 
@@ -421,6 +317,12 @@ dvmotos/
 ```
 
 The API (controllers, services, entities, Flyway migrations, endpoints and environment variables) is documented in [dvmotos-api](https://github.com/caiocarvalhocl/dvmotos-api).
+
+## ⚙️ CI/CD
+
+- `ci.yml`: on PRs and on `main`, runs lint, tests with minimum coverage (`karma.conf.js`), build, `npm audit`, CodeQL, gitleaks, dependency review and the Docker image build. On `main`, it pushes the image to GHCR and deploys the demo to GitHub Pages.
+- `monitor.yml`: checks the demo every 30 minutes and opens an issue labeled `outage` if it does not respond.
+- `npm audit` reports high severity vulnerabilities in Angular 17 that are only fixed in a newer major. The pipeline fails on critical severity only.
 
 ## 🤝 Contributing
 
