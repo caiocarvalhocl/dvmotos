@@ -56,8 +56,8 @@ describe("DemoBackend", () => {
       const page = res.body as { content: unknown[]; totalElements: number; totalPages: number };
 
       expect(page.content.length).toBe(3);
-      expect(page.totalElements).toBe(8);
-      expect(page.totalPages).toBe(3);
+      expect(page.totalElements).toBe(180);
+      expect(page.totalPages).toBe(60);
     });
 
     it("filters by search term and active flag", () => {
@@ -65,7 +65,8 @@ describe("DemoBackend", () => {
       expect((search.body as { content: unknown[] }).content.length).toBe(1);
 
       const inactive = call("GET", "/clients", { params: { active: "false" } });
-      expect((inactive.body as { totalElements: number }).totalElements).toBe(1);
+      const names = (inactive.body as { content: { name: string }[] }).content.map((c) => c.name);
+      expect(names).toContain("Aline Barros");
     });
 
     it("creates, updates, toggles and deletes a client", () => {
@@ -94,7 +95,11 @@ describe("DemoBackend", () => {
     });
 
     it("counts only active clients", () => {
-      expect(call("GET", "/clients/count").body).toBe(7);
+      const active = call("GET", "/clients", { params: { active: "true" } });
+
+      expect(call("GET", "/clients/count").body).toBe(
+        (active.body as { totalElements: number }).totalElements,
+      );
     });
   });
 
@@ -125,6 +130,11 @@ describe("DemoBackend", () => {
       const before = (call("GET", "/products/1").body as { stockQuantity: number })
         .stockQuantity;
 
+      const total = () =>
+        (call("GET", "/products/1/stock/history").body as { totalElements: number })
+          .totalElements;
+      const movementsBefore = total();
+
       const res = call("POST", "/products/1/stock", {
         body: { type: "IN", quantity: 5, reason: "teste" },
       });
@@ -134,8 +144,7 @@ describe("DemoBackend", () => {
         .stockQuantity;
       expect(after).toBe(before + 5);
 
-      const history = call("GET", "/products/1/stock/history");
-      expect((history.body as { totalElements: number }).totalElements).toBe(3);
+      expect(total()).toBe(movementsBefore + 1);
     });
 
     it("refuses an output larger than the stock", () => {
@@ -152,8 +161,9 @@ describe("DemoBackend", () => {
       const list = call("GET", "/service-orders", { params: { status: "OPEN" } });
       const count = call("GET", "/service-orders/count", { params: { status: "OPEN" } });
 
-      expect((list.body as { totalElements: number }).totalElements).toBe(2);
-      expect((count.body as { count: number }).count).toBe(2);
+      const total = (list.body as { totalElements: number }).totalElements;
+      expect(total).toBeGreaterThan(0);
+      expect((count.body as { count: number }).count).toBe(total);
     });
 
     it("creates an order and recalculates totals when items change", () => {
@@ -190,6 +200,42 @@ describe("DemoBackend", () => {
 
       expect(order.status).toBe("COMPLETED");
       expect(order.completedAt).toBeDefined();
+    });
+  });
+
+  describe("simulated history", () => {
+    const all = <T>(path: string) =>
+      (call("GET", path, { params: { size: "100000" } }).body as { content: T[] }).content;
+
+    it("spans two years of orders", () => {
+      const orders = all<{ createdAt: string }>("/service-orders");
+      const ageInDays = (iso: string) => (Date.now() - Date.parse(iso)) / 86_400_000;
+
+      expect(orders.length).toBeGreaterThan(1000);
+      expect(ageInDays(orders[orders.length - 1].createdAt)).toBeGreaterThan(720);
+      expect(ageInDays(orders[0].createdAt)).toBeLessThan(2);
+    });
+
+    it("keeps every stock history consistent with the current stock", () => {
+      const products = all<{ id: number; stockQuantity: number }>("/products");
+
+      for (const product of products) {
+        const history = all<{ previousQuantity: number; newQuantity: number }>(
+          `/products/${product.id}/stock/history`,
+        );
+        expect(history.every((m) => m.newQuantity >= 0)).toBeTrue();
+        const net = history.reduce((s, m) => s + m.newQuantity - m.previousQuantity, 0);
+        expect(net).toBe(product.stockQuantity);
+      }
+    });
+
+    it("does not reuse simulated ids", () => {
+      const highest = Math.max(...all<{ id: number }>("/service-orders").map((o) => o.id));
+      const created = call("POST", "/service-orders", {
+        body: { clientId: 1, vehicleId: 1 },
+      });
+
+      expect((created.body as { id: number }).id).toBe(highest + 1);
     });
   });
 
