@@ -388,55 +388,6 @@ describe("CategoryService", () => {
     });
   });
 
-  describe("delete()", () => {
-    it("should delete category", (done) => {
-      const categoryId = 1;
-
-      service.delete(categoryId).subscribe({
-        next: () => {
-          expect().nothing();
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${categoryId}`);
-      expect(req.request.method).toBe("DELETE");
-      req.flush(null);
-    });
-
-    it("should handle delete of non-existent category", (done) => {
-      const categoryId = 999;
-
-      service.delete(categoryId).subscribe({
-        error: (error) => {
-          expect(error.status).toBe(404);
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${categoryId}`);
-      req.flush("Category not found", { status: 404, statusText: "Not Found" });
-    });
-
-    it("should handle delete with associated products error", (done) => {
-      const categoryId = 1;
-
-      service.delete(categoryId).subscribe({
-        error: (error) => {
-          expect(error.status).toBe(409);
-          expect(error.error).toContain("associated products");
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${categoryId}`);
-      req.flush("Cannot delete category with associated products", {
-        status: 409,
-        statusText: "Conflict",
-      });
-    });
-  });
-
   describe("toggleStatus()", () => {
     it("should toggle category status from active to inactive", (done) => {
       const categoryId = 1;
@@ -600,14 +551,14 @@ describe("CategoryService", () => {
     it("should handle forbidden access", (done) => {
       const categoryId = 1;
 
-      service.delete(categoryId).subscribe({
+      service.toggleStatus(categoryId).subscribe({
         error: (error) => {
           expect(error.status).toBe(403);
           done();
         },
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/${categoryId}`);
+      const req = httpMock.expectOne(`${apiUrl}/${categoryId}/toggle-status`);
       req.flush("Forbidden", { status: 403, statusText: "Forbidden" });
     });
   });

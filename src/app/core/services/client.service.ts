@@ -58,12 +58,6 @@ export class ClientService {
   update(id: number, client: Client): Observable<Client> {
     return this.http.put<Client>(`${this.apiUrl}/${id}`, client);
   }
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
-  }
-  activate(id: number): Observable<Client> {
-    return this.http.patch<Client>(`${this.apiUrl}/${id}/activate`, {});
-  }
   toggleStatus(id: number): Observable<Client> {
     return this.http.patch<Client>(`${this.apiUrl}/${id}/toggle-status`, {});
   }

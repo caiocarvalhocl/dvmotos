@@ -397,37 +397,6 @@ describe("ProductService", () => {
     });
   });
 
-  describe("delete()", () => {
-    it("should delete product", (done) => {
-      const productId = 1;
-
-      service.delete(productId).subscribe({
-        next: () => {
-          expect().nothing();
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${productId}`);
-      expect(req.request.method).toBe("DELETE");
-      req.flush(null);
-    });
-
-    it("should handle delete of non-existent product", (done) => {
-      const productId = 999;
-
-      service.delete(productId).subscribe({
-        error: (error) => {
-          expect(error.status).toBe(404);
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${productId}`);
-      req.flush("Product not found", { status: 404, statusText: "Not Found" });
-    });
-  });
-
   describe("toggleStatus()", () => {
     it("should toggle product status", (done) => {
       const productId = 1;

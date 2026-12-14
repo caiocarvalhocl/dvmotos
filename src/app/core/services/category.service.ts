@@ -52,10 +52,6 @@ export class CategoryService {
     return this.http.put<Category>(`${this.apiUrl}/${id}`, category);
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
-  }
-
   toggleStatus(id: number): Observable<Category> {
     return this.http.patch<Category>(`${this.apiUrl}/${id}/toggle-status`, {});
   }

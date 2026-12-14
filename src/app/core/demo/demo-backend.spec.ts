@@ -69,7 +69,7 @@ describe("DemoBackend", () => {
       expect(names).toContain("Aline Barros");
     });
 
-    it("creates, updates, toggles and deletes a client", () => {
+    it("creates, updates and toggles a client", () => {
       const created = call("POST", "/clients", {
         body: { name: "Novo Cliente", email: "novo@example.com" },
       });
@@ -81,9 +81,6 @@ describe("DemoBackend", () => {
 
       const toggled = call("PATCH", `/clients/${id}/toggle-status`);
       expect((toggled.body as { active: boolean }).active).toBeFalse();
-
-      expect(call("DELETE", `/clients/${id}`).status).toBe(204);
-      expect(call("GET", `/clients/${id}`).status).toBe(404);
     });
 
     it("rejects a duplicated e-mail", () => {
@@ -277,9 +274,9 @@ describe("DemoBackend", () => {
   });
 
   it("restores the seed data on reset", () => {
-    call("DELETE", "/clients/1");
+    call("PATCH", "/clients/1/toggle-status");
     backend.reset();
 
-    expect(call("GET", "/clients/1").status).toBe(200);
+    expect((call("GET", "/clients/1").body as { active: boolean }).active).toBeTrue();
   });
 });
