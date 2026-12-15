@@ -419,37 +419,6 @@ describe("VehicleService", () => {
     });
   });
 
-  describe("delete()", () => {
-    it("should delete vehicle", (done) => {
-      const vehicleId = 1;
-
-      service.delete(vehicleId).subscribe({
-        next: () => {
-          expect().nothing();
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${vehicleId}`);
-      expect(req.request.method).toBe("DELETE");
-      req.flush(null);
-    });
-
-    it("should handle delete of non-existent vehicle", (done) => {
-      const vehicleId = 999;
-
-      service.delete(vehicleId).subscribe({
-        error: (error) => {
-          expect(error.status).toBe(404);
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${vehicleId}`);
-      req.flush("Vehicle not found", { status: 404, statusText: "Not Found" });
-    });
-  });
-
   describe("toggleStatus()", () => {
     it("should toggle vehicle status", (done) => {
       const vehicleId = 1;

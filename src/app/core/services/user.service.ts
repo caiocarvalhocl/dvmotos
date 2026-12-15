@@ -75,14 +75,6 @@ export class UserService {
     return this.http.put<User>(`${this.apiUrl}/${id}`, user);
   }
 
-  delete(id: number): Observable<unknown> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
-  }
-
-  activate(id: number): Observable<User> {
-    return this.http.patch<User>(`${this.apiUrl}/${id}/activate`, {});
-  }
-
   toggleStatus(id: number): Observable<User> {
     return this.http.patch<User>(`${this.apiUrl}/${id}/toggle-status`, {});
   }

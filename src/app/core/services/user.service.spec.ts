@@ -378,55 +378,6 @@ describe("UserService", () => {
     });
   });
 
-  describe("delete()", () => {
-    it("should delete user", (done) => {
-      const userId = 1;
-
-      service.delete(userId).subscribe({
-        next: () => {
-          expect().nothing();
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${userId}`);
-      expect(req.request.method).toBe("DELETE");
-      req.flush(null);
-    });
-
-    it("should handle delete of non-existent user", (done) => {
-      const userId = 999;
-
-      service.delete(userId).subscribe({
-        error: (error) => {
-          expect(error.status).toBe(404);
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${userId}`);
-      req.flush("User not found", { status: 404, statusText: "Not Found" });
-    });
-  });
-
-  describe("activate()", () => {
-    it("should activate user", (done) => {
-      const userId = 1;
-
-      service.activate(userId).subscribe({
-        next: (user) => {
-          expect(user).toEqual(mockUser);
-          done();
-        },
-      });
-
-      const req = httpMock.expectOne(`${apiUrl}/${userId}/activate`);
-      expect(req.request.method).toBe("PATCH");
-      expect(req.request.body).toEqual({});
-      req.flush(mockUser);
-    });
-  });
-
   describe("toggleStatus()", () => {
     it("should toggle user status", (done) => {
       const userId = 1;

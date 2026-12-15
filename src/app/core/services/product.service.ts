@@ -81,10 +81,6 @@ export class ProductService {
     return this.http.put<Product>(`${this.apiUrl}/${id}`, product);
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
-  }
-
   toggleStatus(id: number): Observable<Product> {
     return this.http.patch<Product>(`${this.apiUrl}/${id}/toggle-status`, {});
   }

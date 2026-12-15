@@ -473,8 +473,8 @@ export class DemoBackend {
   }
 
   /**
-   * Generic REST resource: list/search/filter, get, create, update, delete
-   * and the status actions shared by most entities.
+   * Generic REST resource: list/search/filter, get, create, update
+   * and the status toggle shared by most entities.
    */
   private crud<T extends Entity>(
     list: T[],
@@ -527,16 +527,8 @@ export class DemoBackend {
       Object.assign(target, req.body ?? {}, { id });
       return ok(opts.view(target));
     }
-    if (method === "DELETE" && !action) {
-      list.splice(list.indexOf(target), 1);
-      return ok(null, 204);
-    }
     if (method === "PATCH" && action === "toggle-status") {
       target.active = !target.active;
-      return ok(opts.view(target));
-    }
-    if (method === "PATCH" && action === "activate") {
-      target.active = true;
       return ok(opts.view(target));
     }
     return opts.extra?.(target, method, action, req.body) ?? notFound("Recurso");
