@@ -74,7 +74,7 @@ npm install
 npm start
 ```
 
-Frontend em http://localhost:4200, API em http://localhost:8080/api e Swagger em http://localhost:8080/api/swagger-ui.html.
+Frontend em http://localhost:4200 (o `npm start` repassa `/api` para `localhost:8080` por `proxy.conf.json`), API em http://localhost:8080/api e Swagger em http://localhost:8080/api/swagger-ui.html.
 
 ### Opção 3: Frontend em container
 
@@ -82,7 +82,13 @@ Frontend em http://localhost:4200, API em http://localhost:8080/api e Swagger em
 docker compose up -d --build
 ```
 
-Serve o frontend em http://localhost:4200 e espera a API em `localhost:8080`.
+Serve o frontend em http://localhost:4200. O nginx do container repassa `/api` para a API, e o endereço dela vem de `API_UPSTREAM` (padrão `http://host.docker.internal:8080`, a API rodando na mesma máquina). Para outro endereço:
+
+```bash
+API_UPSTREAM=http://192.168.0.10:8080 docker compose up -d --build
+```
+
+Outros computadores da rede acessam o frontend por `http://<ip-do-servidor>:4200`; não precisam alcançar a API.
 
 ## 🔐 Credenciais Padrão
 
@@ -241,7 +247,7 @@ npm install
 npm start
 ```
 
-Frontend at http://localhost:4200, API at http://localhost:8080/api and Swagger at http://localhost:8080/api/swagger-ui.html.
+Frontend at http://localhost:4200 (`npm start` forwards `/api` to `localhost:8080` through `proxy.conf.json`), API at http://localhost:8080/api and Swagger at http://localhost:8080/api/swagger-ui.html.
 
 ### Option 3: Frontend in a container
 
@@ -249,7 +255,13 @@ Frontend at http://localhost:4200, API at http://localhost:8080/api and Swagger 
 docker compose up -d --build
 ```
 
-Serves the frontend at http://localhost:4200 and expects the API at `localhost:8080`.
+Serves the frontend at http://localhost:4200. The container's nginx forwards `/api` to the API, and its address comes from `API_UPSTREAM` (default `http://host.docker.internal:8080`, the API running on the same machine). For another address:
+
+```bash
+API_UPSTREAM=http://192.168.0.10:8080 docker compose up -d --build
+```
+
+Other computers on the network open the frontend at `http://<server-ip>:4200`; they do not need to reach the API.
 
 ## 🔐 Default Credentials
 
