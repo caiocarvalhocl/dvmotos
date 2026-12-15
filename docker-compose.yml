@@ -6,4 +6,8 @@ services:
     container_name: dvmotos-frontend
     ports:
       - "4200:80"
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://host.docker.internal:8080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped

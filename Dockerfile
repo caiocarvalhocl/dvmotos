@@ -19,7 +19,9 @@ FROM nginx:alpine
 COPY --from=build /app/dist/dvmotos-frontend/browser /usr/share/nginx/html
 
 # Copy custom nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+
+ENV API_UPSTREAM=http://host.docker.internal:8080
 
 EXPOSE 80
 
