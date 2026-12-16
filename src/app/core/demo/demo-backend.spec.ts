@@ -107,6 +107,18 @@ describe("DemoBackend", () => {
       expect((res.body as unknown[]).length).toBe(2);
     });
 
+    it("hides inactive vehicles of a client unless asked", () => {
+      call("PATCH", "/vehicles/1/toggle-status");
+
+      const active = call("GET", "/vehicles/client/1");
+      const all = call("GET", "/vehicles/client/1", {
+        params: { includeInactive: "true" },
+      });
+
+      expect((active.body as unknown[]).length).toBe(1);
+      expect((all.body as unknown[]).length).toBe(2);
+    });
+
     it("rejects a duplicated license plate", () => {
       const res = call("POST", "/vehicles", {
         body: { clientId: 1, licensePlate: "abc1d23", brand: "X", model: "Y" },

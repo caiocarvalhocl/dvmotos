@@ -126,8 +126,15 @@
             [disabled]="!clientVehicles.length || !isEditable"
             styleClass="w-full"
           >
+            <ng-template let-v pTemplate="selectedItem">
+              <span>{{ v.licensePlate }}{{ v.active === false ? " (inativo)" : "" }}</span>
+            </ng-template>
             <ng-template let-v pTemplate="item">
-              <span>{{ v.licensePlate }} — {{ v.brand }} {{ v.model }}</span>
+              <span
+                >{{ v.licensePlate }} — {{ v.brand }} {{ v.model }}{{
+                  v.active === false ? " (inativo)" : ""
+                }}</span
+              >
             </ng-template>
           </p-dropdown>
         </app-form-field>

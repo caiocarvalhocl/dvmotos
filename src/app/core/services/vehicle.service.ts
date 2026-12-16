@@ -55,8 +55,17 @@ export class VehicleService {
       `${this.apiUrl}/license-plate/${licensePlate}`,
     );
   }
-  findByClient(clientId: number): Observable<Vehicle[]> {
-    return this.http.get<Vehicle[]>(`${this.apiUrl}/client/${clientId}`);
+  findByClient(
+    clientId: number,
+    includeInactive = false,
+  ): Observable<Vehicle[]> {
+    let params = new HttpParams();
+    if (includeInactive) {
+      params = params.set("includeInactive", "true");
+    }
+    return this.http.get<Vehicle[]>(`${this.apiUrl}/client/${clientId}`, {
+      params,
+    });
   }
   create(vehicle: Vehicle): Observable<Vehicle> {
     return this.http.post<Vehicle>(this.apiUrl, vehicle);

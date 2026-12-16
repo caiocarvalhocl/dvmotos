@@ -225,8 +225,12 @@ export class DemoBackend {
       return found ? ok(found) : notFound("Veículo");
     }
     if (method === "GET" && rest[0] === "client") {
+      const includeInactive = req.params["includeInactive"] === "true";
       return ok(
-        this.db.vehicles.filter((v) => v.clientId === Number(rest[1])),
+        this.db.vehicles.filter(
+          (v) =>
+            v.clientId === Number(rest[1]) && (includeInactive || v.active),
+        ),
       );
     }
     return this.crud(this.db.vehicles, "vehicles", "Veículo", method, rest, req, {
