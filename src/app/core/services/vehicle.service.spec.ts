@@ -257,6 +257,23 @@ describe("VehicleService", () => {
       req.flush(clientVehicles);
     });
 
+    it("should request inactive vehicles when includeInactive is true", (done) => {
+      const clientId = 10;
+
+      service.findByClient(clientId, true).subscribe({
+        next: (vehicles) => {
+          expect(vehicles.length).toBe(1);
+          done();
+        },
+      });
+
+      const req = httpMock.expectOne(
+        `${apiUrl}/client/${clientId}?includeInactive=true`,
+      );
+      expect(req.request.method).toBe("GET");
+      req.flush([{ ...mockVehicle, active: false }]);
+    });
+
     it("should handle client with no vehicles", (done) => {
       const clientId = 99;
 

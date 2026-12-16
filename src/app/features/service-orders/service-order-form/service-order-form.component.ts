@@ -140,7 +140,7 @@ export class ServiceOrderFormComponent implements OnInit {
           this.clientService.findById(order.clientId).subscribe({
             next: (client) => {
               this.selectedClient = client;
-              this.loadClientVehicles(client.id!);
+              this.loadClientVehicles(client.id!, true);
             },
           });
         }
@@ -169,9 +169,12 @@ export class ServiceOrderFormComponent implements OnInit {
     });
   }
 
-  loadClientVehicles(clientId: number): void {
-    this.vehicleService.findByClient(clientId).subscribe({
-      next: (vehicles) => (this.clientVehicles = vehicles),
+  loadClientVehicles(clientId: number, includeInactive = false): void {
+    this.vehicleService.findByClient(clientId, includeInactive).subscribe({
+      next: (vehicles) =>
+        (this.clientVehicles = vehicles.filter(
+          (v) => v.active !== false || v.id === this.order.vehicleId,
+        )),
     });
   }
 

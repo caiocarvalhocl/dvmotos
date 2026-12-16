@@ -99,8 +99,19 @@ describe("ServiceOrderFormComponent", () => {
 
       expect(component.order.clientId).toBe(5);
       expect(component.order.vehicleId).toBe(0);
-      expect(vehicleService.findByClient).toHaveBeenCalledWith(5);
+      expect(vehicleService.findByClient).toHaveBeenCalledWith(5, false);
       expect(component.clientVehicles).toEqual(mockVehicles);
+    });
+
+    it("should not offer inactive vehicles when selecting a client", () => {
+      const inactive = { ...mockVehicles[1], active: false };
+      vehicleService.findByClient.and.returnValue(
+        of([{ ...mockVehicles[0], active: true }, inactive]),
+      );
+
+      component.onClientSelect({ value: { id: 5, name: "Maria" } });
+
+      expect(component.clientVehicles.map((v) => v.id)).toEqual([10]);
     });
 
     it("should reset client and vehicles when the client is cleared", () => {
@@ -261,8 +272,23 @@ describe("ServiceOrderFormComponent", () => {
       expect(component.isEditing()).toBeTrue();
       expect(serviceOrderService.findById).toHaveBeenCalledWith(1);
       expect(component.selectedClient?.name).toBe("Maria");
-      expect(vehicleService.findByClient).toHaveBeenCalledWith(5);
+      expect(vehicleService.findByClient).toHaveBeenCalledWith(5, true);
       expect(component.clientVehicles).toEqual(mockVehicles);
+    });
+
+    it("should keep the order's inactive vehicle and drop other inactive ones", () => {
+      vehicleService.findByClient.and.returnValue(
+        of([
+          { ...mockVehicles[0], active: false },
+          { ...mockVehicles[1], active: false },
+          { id: 12, clientId: 5, licensePlate: "QWE-0001", active: true },
+        ] as any[]),
+      );
+
+      component.ngOnInit();
+
+      expect(component.order.vehicleId).toBe(10);
+      expect(component.clientVehicles.map((v) => v.id)).toEqual([10, 12]);
     });
 
     it("should redirect when the order is not found", () => {
